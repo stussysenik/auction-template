@@ -7,11 +7,17 @@ defmodule Auction.Application do
 
   @impl true
   def start(_type, _args) do
+    # Initialise the ETS table used by the rate limiter before any channel
+    # process can receive messages.
+    Auction.Engine.RateLimiter.init()
+
     children = [
       AuctionWeb.Telemetry,
       Auction.Repo,
       {DNSCluster, query: Application.get_env(:auction, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Auction.PubSub},
+      # Redis connection for cross-service event publishing
+      {Redix, {Application.get_env(:auction, :redis_url, "redis://localhost:6379"), [name: :redix]}},
       # Auction engine process registry — maps auction_id to GenServer pid
       Auction.Engine.Registry,
       # DynamicSupervisor for auction GenServer processes
