@@ -1,0 +1,167 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install UI dependencies
+        working-directory: packages/ui
+        run: npm ci
+      - name: Lint
+        working-directory: packages/ui
+        run: npm run lint
+
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install UI dependencies
+        working-directory: packages/ui
+        run: npm ci
+      - name: Type check
+        working-directory: packages/ui
+        run: npx tsc --noEmit
+
+  test-phoenix:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: '1.19'
+          otp-version: '28'
+      - name: Install deps
+        working-directory: services/phoenix
+        run: mix deps.get
+      - name: Run tests
+        working-directory: services/phoenix
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/auction_test
+        run: mix test
+
+  test-rails:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: services/rails
+      - name: Setup DB
+        working-directory: services/rails
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/auction_test
+          RAILS_ENV: test
+        run: bin/rails db:setup
+      - name: Run tests
+        working-directory: services/rails
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/auction_test
+          RAILS_ENV: test
+          AUTH_SECRET: test-secret
+        run: bundle exec rspec
+
+  test-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install UI dependencies
+        working-directory: packages/ui
+        run: npm ci
+      - name: Build
+        working-directory: packages/ui
+        run: npm run build
+
+  storybook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install UI dependencies
+        working-directory: packages/ui
+        run: npm ci
+      - name: Build Storybook
+        working-directory: packages/ui
+        run: npx storybook build -o storybook-static
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [test-phoenix, test-rails, test-ui]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install E2E dependencies
+        working-directory: e2e
+        run: npm ci
+      - name: Install Playwright browsers
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+      - name: Install UI dependencies
+        working-directory: packages/ui
+        run: npm ci
+      - name: Run E2E tests
+        working-directory: e2e
+        run: npx playwright test --project=chromium
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [lint, type-check, test-phoenix, test-rails, test-ui, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Semantic Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx semantic-release

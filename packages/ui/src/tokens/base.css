@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Auction Platform — Design Tokens
+   MOMA-clean, B&W, typography-first, white-label ready
+   ========================================================================== */
+
+:root {
+  /* === Color === */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #000000;
+  --color-text-secondary: #666666;
+  --color-border: #e5e5e5;
+  --color-accent: #000000;
+  --color-bid-highlight: #000000;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --color-skeleton: #f0f0f0;
+  --color-skeleton-shimmer: #e0e0e0;
+
+  /* === Typography === */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  /* Modular scale: 1.25 (Major Third) — base 1rem = 16px */
+  --text-xs: 0.64rem;    /* 10.24px */
+  --text-sm: 0.8rem;     /* 12.8px */
+  --text-base: 1rem;     /* 16px */
+  --text-md: 1.25rem;    /* 20px */
+  --text-lg: 1.563rem;   /* 25px */
+  --text-xl: 1.953rem;   /* 31.25px */
+  --text-2xl: 2.441rem;  /* 39.06px */
+  --text-3xl: 3.052rem;  /* 48.83px */
+
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+  --line-height-caption: 1.4;
+  --letter-spacing-heading: 0.05em;
+  --letter-spacing-body: 0;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* === Spacing (0.5rem base unit) === */
+  --space-unit: 0.5rem;   /* 8px */
+  --space-xs: 0.25rem;    /* 4px */
+  --space-sm: 0.5rem;     /* 8px */
+  --space-md: 1rem;       /* 16px */
+  --space-lg: 1.5rem;     /* 24px */
+  --space-xl: 2rem;       /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4rem;      /* 64px */
+
+  /* === Touch / Interactive === */
+  --touch-target-min: 44px;
+  --focus-ring: 0 0 0 2px var(--color-accent);
+
+  /* === Breakpoints (reference only — use in media queries) === */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* === Animation === */
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-image-reveal: 400ms;
+  --duration-theme-switch: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === Layout === */
+  --grid-card-min-width: 320px;
+  --prose-max-width: 65ch;
+  --palette-swatch-size: 24px;
+  --container-max: 1280px;
+  --container-padding: var(--space-md);
+
+  /* === Elevation === */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+  /* === Border === */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border-width: 1px;
+}
+
+/* === Inverted theme === */
+[data-theme="inverted"] {
+  --color-bg: #000000;
+  --color-surface: #111111;
+  --color-text: #ffffff;
+  --color-text-secondary: #999999;
+  --color-border: #333333;
+  --color-accent: #ffffff;
+  --color-bid-highlight: #ffffff;
+  --color-skeleton: #1a1a1a;
+  --color-skeleton-shimmer: #2a2a2a;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-image-reveal: 0ms;
+    --duration-theme-switch: 0ms;
+  }
+}

@@ -1,0 +1,50 @@
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Image reveal */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Bid pop */
+@keyframes bidPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Slide in from top */
+@keyframes slideInFromTop {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-skeleton);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--color-skeleton-shimmer), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+.image-reveal {
+  animation: fadeIn var(--duration-image-reveal) var(--ease-out);
+}
+
+.bid-pop {
+  animation: bidPop var(--duration-fast) var(--ease-spring);
+}
+
+.slide-in {
+  animation: slideInFromTop var(--duration-base) var(--ease-out);
+}

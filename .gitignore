@@ -1,0 +1,55 @@
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Editor ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === Environment ===
+.env
+.env.local
+.env.production
+.env.*.local
+
+# === Phoenix (Elixir) ===
+services/phoenix/_build/
+services/phoenix/deps/
+services/phoenix/.elixir_ls/
+services/phoenix/priv/static/
+services/phoenix/*.ez
+services/phoenix/cover/
+services/phoenix/doc/
+
+# === Rails (Ruby) ===
+services/rails/log/
+services/rails/tmp/
+services/rails/storage/
+services/rails/vendor/bundle/
+services/rails/.bundle/
+services/rails/public/assets/
+services/rails/public/packs/
+services/rails/node_modules/
+
+# === React UI (Vite) ===
+packages/ui/node_modules/
+packages/ui/dist/
+packages/ui/.cache/
+packages/ui/storybook-static/
+packages/ui/coverage/
+
+# === E2E (Playwright) ===
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+
+# === Docker ===
+docker-compose.override.yml
+
+# === General ===
+node_modules/
+*.log

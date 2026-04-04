@@ -1,0 +1,28 @@
+/* Mobile-first responsive utilities */
+/* Base: 320px+ (mobile) */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Prevent iOS zoom on input focus */
+input, textarea, select {
+  font-size: max(16px, var(--text-base));
+}
+
+/* Minimum touch targets */
+button, a, [role="button"] {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+@media (min-width: 640px) {
+  :root { --container-padding: var(--space-lg); }
+}
+
+@media (min-width: 1024px) {
+  :root { --container-padding: var(--space-xl); }
+}

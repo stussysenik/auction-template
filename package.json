@@ -1,0 +1,20 @@
+{
+  "name": "auction-template",
+  "version": "0.0.0",
+  "description": "White-label live auction platform for artist collectives. Own the stack, keep the revenue.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "release": "semantic-release"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/npm": "^12.0.2",
+    "semantic-release": "^24.2.9"
+  }
+}

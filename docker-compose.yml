@@ -1,0 +1,73 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  phoenix:
+    build:
+      context: ./services/phoenix
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/auction_dev
+      REDIS_URL: redis://redis:6379
+      SECRET_KEY_BASE: dev-secret-key-base-at-least-64-bytes-long-for-phoenix-sessions-change-in-prod
+      AUTH_SECRET: shared-auth-secret-change-in-production
+      PHX_HOST: localhost
+      PORT: "4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./services/phoenix:/app
+    working_dir: /app
+
+  rails:
+    build:
+      context: ./services/rails
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/auction_dev
+      REDIS_URL: redis://redis:6379
+      SECRET_KEY_BASE: dev-secret-key-base-for-rails-sessions-change-in-production
+      AUTH_SECRET: shared-auth-secret-change-in-production
+      RAILS_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./services/rails:/app
+    working_dir: /app
+
+volumes:
+  pgdata:

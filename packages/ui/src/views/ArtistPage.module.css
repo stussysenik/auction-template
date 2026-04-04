@@ -1,0 +1,68 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-md) var(--container-padding);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.separator {
+  color: var(--color-border);
+}
+
+.header {
+  margin-bottom: var(--space-xl);
+}
+
+.name {
+  font-family: var(--font-family);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-xs);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.nationality {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-md);
+}
+
+.bio {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+  max-width: var(--prose-max-width);
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+/* Skeleton states */
+.nameSkeleton {
+  height: 3rem;
+  width: 40%;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-md);
+}
+
+.bioSkeleton {
+  height: 4rem;
+  width: 80%;
+  border-radius: var(--radius-sm);
+}
