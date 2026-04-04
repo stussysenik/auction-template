@@ -3,7 +3,7 @@ Rails.application.routes.draw do
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "up" => "health#show", as: :rails_health_check
 
   # Auth routes (magic link passwordless authentication)
   post "auth/login", to: "auth#login"
@@ -15,6 +15,9 @@ Rails.application.routes.draw do
   namespace :api do
     resources :artists, only: [:index, :show, :create, :update]
     resources :artworks, only: [:index, :show, :create, :update] do
+      member do
+        post :publish
+      end
       resources :images, controller: "artwork_images", only: [:create, :destroy]
     end
     get "artworks/:artwork_id/colors", to: "colors#show", as: :artwork_colors

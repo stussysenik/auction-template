@@ -1,7 +1,7 @@
 module Api
   class ArtworksController < ApplicationController
     before_action :authenticate_user!, except: [:index, :show]
-    before_action :set_artwork, only: [:show, :update]
+    before_action :set_artwork, only: [:show, :update, :publish]
 
     # GET /api/artworks
     # Public listing with optional filters: status, medium, year_from, year_to, artist_id.
@@ -58,6 +58,36 @@ module Api
       end
     end
 
+    # POST /api/artworks/:id/publish
+    # Transitions an artwork from draft to listed. Validates required fields,
+    # at least one image, and that auction_mode is set. Only the owning artist
+    # may publish. Emits an artwork:listed event to Redis on success.
+    def publish
+      authorize_artwork_owner!
+      return if performed?
+
+      unless @artwork.status == "draft"
+        return render json: { error: "Artwork must be in draft status to publish" }, status: :unprocessable_entity
+      end
+
+      errors = publish_validation_errors
+      unless errors.empty?
+        return render json: { errors: errors }, status: :unprocessable_entity
+      end
+
+      @artwork.update!(status: "listed")
+
+      REDIS.publish("auction:events", {
+        type: "artwork:listed",
+        artwork_id: @artwork.id,
+        artist_id: @artwork.artist_id
+      }.to_json)
+
+      render json: @artwork.as_json(include: {
+        artwork_images: { only: [:id, :url, :position, :alt_text] }
+      })
+    end
+
     # PATCH /api/artworks/:id
     # Only the owning artist or an admin can update.
     def update
@@ -90,6 +120,16 @@ module Api
       unless current_user&.artist_id == @artwork.artist_id || current_user&.admin?
         render json: { error: "Forbidden" }, status: :forbidden
       end
+    end
+
+    def publish_validation_errors
+      errors = []
+      errors << "Artwork must have at least one image" if @artwork.artwork_images.empty?
+      %w[title medium year dimensions starting_price_cents].each do |field|
+        errors << "#{field.humanize} is required" if @artwork.send(field).blank?
+      end
+      errors << "Auction mode must be set" if @artwork.auction_mode.blank?
+      errors
     end
 
     def create_nested_images
