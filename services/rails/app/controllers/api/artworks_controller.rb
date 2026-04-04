@@ -1,14 +1,19 @@
 module Api
   class ArtworksController < ApplicationController
     before_action :authenticate_user!, except: [:index, :show]
-    before_action :set_artwork, only: [:show, :update, :publish]
+    before_action :set_artwork, only: [:show, :update, :publish, :archive]
 
     # GET /api/artworks
     # Public listing with optional filters: status, medium, year_from, year_to, artist_id.
+    # When artist_id is present and matches the authenticated user's artist, all statuses
+    # are returned (owner view). Otherwise only listed artworks are visible.
     def index
-      artworks = Artwork.all
+      owner_view = params[:artist_id].present? &&
+                   current_user&.artist_id == params[:artist_id].to_i
 
-      artworks = artworks.by_artist(params[:artist_id]) if params[:artist_id].present?
+      artworks = owner_view ? Artwork.by_artist(params[:artist_id]) : Artwork.listed
+
+      artworks = artworks.by_artist(params[:artist_id]) if params[:artist_id].present? && !owner_view
       artworks = artworks.where(status: params[:status]) if params[:status].present?
       artworks = artworks.by_medium(params[:medium]) if params[:medium].present?
 
@@ -67,7 +72,7 @@ module Api
       return if performed?
 
       unless @artwork.status == "draft"
-        return render json: { error: "Artwork must be in draft status to publish" }, status: :unprocessable_entity
+        return render json: { error: "Only draft artworks can be published" }, status: :unprocessable_entity
       end
 
       errors = publish_validation_errors
@@ -82,6 +87,23 @@ module Api
         artwork_id: @artwork.id,
         artist_id: @artwork.artist_id
       }.to_json)
+
+      render json: @artwork.as_json(include: {
+        artwork_images: { only: [:id, :url, :position, :alt_text] }
+      })
+    end
+
+    # POST /api/artworks/:id/archive
+    # Transitions an artwork from listed to archived. Only the owning artist may archive.
+    def archive
+      authorize_artwork_owner!
+      return if performed?
+
+      unless @artwork.status == "listed"
+        return render json: { error: "Only listed artworks can be archived" }, status: :unprocessable_entity
+      end
+
+      @artwork.update!(status: "archived")
 
       render json: @artwork.as_json(include: {
         artwork_images: { only: [:id, :url, :position, :alt_text] }

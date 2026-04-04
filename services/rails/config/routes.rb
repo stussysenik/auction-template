@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     resources :artworks, only: [:index, :show, :create, :update] do
       member do
         post :publish
+        post :archive
       end
       resources :images, controller: "artwork_images", only: [:create, :destroy]
     end
