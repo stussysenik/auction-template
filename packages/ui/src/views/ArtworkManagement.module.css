@@ -1,0 +1,296 @@
+/* ============================================================
+   ArtworkManagement — artwork list + filters + actions
+   ============================================================ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.heading {
+  font-family: var(--font-family);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--line-height-heading);
+}
+
+.newBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-bg);
+  background: var(--color-text);
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.newBtn:hover {
+  opacity: 0.8;
+}
+
+/* ── Filter bar ──────────────────────────────────────────── */
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filterBtn {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  line-height: 1;
+}
+
+.filterBtn:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* Active: inverted — text-bg on color-text background */
+.filterBtnActive {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.filterBtnActive:hover {
+  opacity: 0.85;
+}
+
+/* ── Artwork list ─────────────────────────────────────────── */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* ── Artwork row ─────────────────────────────────────────── */
+
+.row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto auto auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  min-height: var(--touch-target-min);
+}
+
+/* On narrow screens collapse price; on very narrow, only show essential cols */
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 3rem 1fr auto auto;
+  }
+
+  .rowPrice {
+    display: none;
+  }
+}
+
+.rowSkeleton {
+  pointer-events: none;
+}
+
+/* Thumbnail */
+.thumbnail {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-skeleton);
+}
+
+.thumbnailImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbnailPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-skeleton);
+}
+
+/* Title + inline error */
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowError {
+  font-size: var(--font-size-sm, 0.75rem);
+  color: var(--color-error, #c0392b);
+}
+
+/* Price */
+.rowPrice {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Actions */
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.actionBtn {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.actionBtn:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actionBtnDanger {
+  color: var(--color-text-secondary);
+}
+
+.actionBtnDanger:hover:not(:disabled) {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.actionLink {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: var(--space-xs) var(--space-sm);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.actionLink:hover {
+  color: var(--color-text);
+}
+
+/* ── Status badges ───────────────────────────────────────── */
+
+.badge {
+  display: inline-block;
+  font-size: var(--font-size-sm, 0.7rem);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-heading);
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  border: var(--border-width) solid transparent;
+}
+
+.badge_draft {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.badge_listed {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.badge_sold {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.badge_archived {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  opacity: 0.6;
+}
+
+/* ── Empty / error states ────────────────────────────────── */
+
+.emptyState {
+  padding: var(--space-xl) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.emptyLink {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.emptyLink:hover {
+  color: var(--color-text-secondary);
+}
+
+.errorState {
+  padding: var(--space-md) 0;
+  color: var(--color-error, #c0392b);
+  font-size: var(--text-sm);
+}
