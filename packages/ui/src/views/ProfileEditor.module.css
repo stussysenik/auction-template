@@ -1,0 +1,228 @@
+/* ============================================================
+   ProfileEditor — artist profile settings form
+   ============================================================ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.heading {
+  font-family: var(--font-family);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--line-height-heading);
+}
+
+.subheading {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ── Status / error text (loading / no-artist states) ─────── */
+
+.statusText {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--color-error, #c0392b);
+  margin: 0;
+}
+
+/* ── Form layout ──────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 600px;
+}
+
+/* ── Fields ───────────────────────────────────────────────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  letter-spacing: var(--letter-spacing-heading);
+  text-transform: uppercase;
+}
+
+.required {
+  color: var(--color-error, #c0392b);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.fieldError {
+  font-size: var(--text-sm);
+  color: var(--color-error, #c0392b);
+}
+
+/* ── Inputs ───────────────────────────────────────────────────── */
+
+.input {
+  font-family: var(--font-family);
+  font-size: max(16px, var(--text-base));
+  min-height: var(--touch-target-min);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-out);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.inputError {
+  border-color: var(--color-error, #c0392b);
+}
+
+.select {
+  font-family: var(--font-family);
+  font-size: max(16px, var(--text-base));
+  min-height: var(--touch-target-min);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-out);
+  outline: none;
+  cursor: pointer;
+  appearance: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.select:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+.textarea {
+  font-family: var(--font-family);
+  font-size: max(16px, var(--text-base));
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-out);
+  outline: none;
+  resize: vertical;
+  min-height: 9rem;
+  width: 100%;
+  box-sizing: border-box;
+  line-height: var(--line-height-body);
+}
+
+.textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+.textarea::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* ── Bio character counter ────────────────────────────────────── */
+
+.counter {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  align-self: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.counterLimit {
+  color: var(--color-error, #c0392b);
+}
+
+/* ── Banners ──────────────────────────────────────────────────── */
+
+.apiError {
+  font-size: var(--text-sm);
+  color: var(--color-error, #c0392b);
+  background: color-mix(in srgb, var(--color-error, #c0392b) 8%, transparent);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-error, #c0392b) 30%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.successBanner {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent, #2ecc71) 10%, transparent);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-accent, #2ecc71) 35%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* ── Form actions ─────────────────────────────────────────────── */
+
+.formActions {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-sm);
+}
+
+.submitBtn {
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-bg);
+  background: var(--color-text);
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-out);
+  min-height: var(--touch-target-min);
+}
+
+.submitBtn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
