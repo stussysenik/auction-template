@@ -1,6 +1,4 @@
-/* ============================================================
-   AdminAuctions -- auction oversight with live refresh
-   ============================================================ */
+/* AdminAuctions — flat industrial auction oversight table */
 
 .page {
   display: flex;
@@ -8,7 +6,7 @@
   gap: var(--space-lg);
 }
 
-/* -- Header ------------------------------------------------------ */
+/* ── Header ─────────────────────────────────────────────────── */
 
 .header {
   display: flex;
@@ -20,30 +18,28 @@
   font-family: var(--font-family);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-heading);
   margin: 0;
-  line-height: var(--line-height-heading);
 }
 
-/* -- Live indicator ---------------------------------------------- */
+/* ── Live indicator ─────────────────────────────────────────── */
 
 .liveIndicator {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font-family: var(--font-family);
-  font-size: var(--font-size-sm, 0.7rem);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text-secondary);
 }
 
 .liveDot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 6px;
+  height: 6px;
   background: var(--color-error, #c0392b);
   animation: pulse 1.5s ease-in-out infinite;
 }
@@ -53,35 +49,39 @@
   50% { opacity: 0.3; }
 }
 
-/* -- Table ------------------------------------------------------- */
+/* ── Table ──────────────────────────────────────────────────── */
 
 .tableWrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border: var(--border-width) solid var(--color-border);
 }
+
+.tableWrap::-webkit-scrollbar { display: none; }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
 }
 
 .th {
-  text-align: left;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
-  font-size: var(--font-size-sm, 0.7rem);
-  padding: var(--space-sm) var(--space-sm);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
   border-bottom: var(--border-width) solid var(--color-border);
   white-space: nowrap;
+  font-weight: var(--font-weight-medium);
 }
 
 .td {
-  padding: var(--space-sm) var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
   border-bottom: var(--border-width) solid var(--color-border);
+  font-size: var(--text-sm);
   color: var(--color-text);
   vertical-align: middle;
   white-space: nowrap;
@@ -92,39 +92,38 @@
   font-variant-numeric: tabular-nums;
 }
 
-.row:hover {
-  background: var(--color-surface);
-}
+.row:last-child .td { border-bottom: none; }
 
-.rowSkeleton {
-  pointer-events: none;
-}
+.rowSkeleton { pointer-events: none; }
 
-/* -- Badge ------------------------------------------------------- */
+/* ── Badge ──────────────────────────────────────────────────── */
 
 .badge {
-  display: inline-block;
-  font-size: var(--font-size-sm, 0.7rem);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
-  padding: 2px var(--space-xs);
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
+  letter-spacing: var(--letter-spacing-label);
+  padding: 2px var(--space-sm);
   border: var(--border-width) solid var(--color-border);
+  display: inline-block;
+  white-space: nowrap;
   color: var(--color-text);
 }
 
-/* -- States ------------------------------------------------------ */
+/* ── States ─────────────────────────────────────────────────── */
 
 .emptyState {
   padding: var(--space-xl) 0;
   color: var(--color-text-secondary);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
 }
 
 .errorState {
   padding: var(--space-md) 0;
   color: var(--color-error, #c0392b);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
 }

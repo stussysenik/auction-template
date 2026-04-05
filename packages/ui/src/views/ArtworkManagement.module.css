@@ -1,6 +1,4 @@
-/* ============================================================
-   ArtworkManagement — artwork list + filters + actions
-   ============================================================ */
+/* ArtworkManagement — flat industrial artwork list */
 
 .page {
   display: flex;
@@ -8,7 +6,7 @@
   gap: var(--space-lg);
 }
 
-/* ── Header ─────────────────────────────────────────────── */
+/* ── Header ─────────────────────────────────────────────────── */
 
 .header {
   display: flex;
@@ -21,52 +19,58 @@
   font-family: var(--font-family);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-heading);
   margin: 0;
-  line-height: var(--line-height-heading);
 }
 
 .newBtn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-bg);
   background: var(--color-text);
   border: var(--border-width) solid var(--color-text);
-  border-radius: var(--radius-md);
   padding: var(--space-sm) var(--space-md);
   text-decoration: none;
   transition: opacity var(--duration-fast) var(--ease-out);
   white-space: nowrap;
+  min-height: var(--touch-target-min);
 }
 
-.newBtn:hover {
-  opacity: 0.8;
-}
+.newBtn:hover { opacity: 0.8; }
 
-/* ── Filter bar ──────────────────────────────────────────── */
+/* ── Filter bar ──────────────────────────────────────────────── */
 
 .filterBar {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
 
+.filterBar::-webkit-scrollbar { display: none; }
+
 .filterBtn {
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text-secondary);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);
-  line-height: 1;
+  white-space: nowrap;
+  min-height: var(--touch-target-min);
 }
 
 .filterBtn:hover {
@@ -74,18 +78,15 @@
   color: var(--color-text);
 }
 
-/* Active: inverted — text-bg on color-text background */
 .filterBtnActive {
   background: var(--color-text);
   color: var(--color-bg);
   border-color: var(--color-text);
 }
 
-.filterBtnActive:hover {
-  opacity: 0.85;
-}
+.filterBtnActive:hover { opacity: 0.85; }
 
-/* ── Artwork list ─────────────────────────────────────────── */
+/* ── Artwork list ─────────────────────────────────────────────── */
 
 .list {
   list-style: none;
@@ -96,9 +97,8 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-/* ── Artwork row ─────────────────────────────────────────── */
+/* ── Artwork row ─────────────────────────────────────────────── */
 
-/* Base: mobile layout — 4-column grid, price hidden */
 .row {
   display: grid;
   grid-template-columns: 3rem 1fr auto auto;
@@ -109,29 +109,24 @@
   min-height: var(--touch-target-min);
 }
 
-/* Desktop: 5-column grid with price visible */
 @media (min-width: 640px) {
   .row {
     grid-template-columns: 3rem 1fr auto auto auto;
   }
 
-  .rowPrice {
-    display: block;
-  }
+  .rowPrice { display: block; }
 }
 
-.rowSkeleton {
-  pointer-events: none;
-}
+.rowSkeleton { pointer-events: none; }
 
 /* Thumbnail */
 .thumbnail {
   width: 3rem;
   height: 3rem;
-  border-radius: var(--radius-sm);
   overflow: hidden;
   flex-shrink: 0;
-  background: var(--color-skeleton);
+  background: var(--color-border);
+  border: var(--border-width) solid var(--color-border);
 }
 
 .thumbnailImg {
@@ -144,7 +139,7 @@
 .thumbnailPlaceholder {
   width: 100%;
   height: 100%;
-  background: var(--color-skeleton);
+  background: var(--color-border);
 }
 
 /* Title + inline error */
@@ -165,11 +160,12 @@
 }
 
 .rowError {
-  font-size: var(--font-size-sm, 0.75rem);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   color: var(--color-error, #c0392b);
 }
 
-/* Price — hidden on mobile, shown via min-width query above */
+/* Price — hidden on mobile */
 .rowPrice {
   display: none;
   font-family: var(--font-family-mono);
@@ -188,31 +184,29 @@
 }
 
 .actionBtn {
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);
   white-space: nowrap;
+  min-height: var(--touch-target-min);
 }
 
-.actionBtn:hover:not(:disabled) {
-  border-color: var(--color-text);
-}
+.actionBtn:hover:not(:disabled) { border-color: var(--color-text); }
 
 .actionBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.actionBtnDanger {
-  color: var(--color-text-secondary);
-}
+.actionBtnDanger { color: var(--color-text-secondary); }
 
 .actionBtnDanger:hover:not(:disabled) {
   color: var(--color-text);
@@ -220,9 +214,11 @@
 }
 
 .actionLink {
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text-secondary);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -231,22 +227,19 @@
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.actionLink:hover {
-  color: var(--color-text);
-}
+.actionLink:hover { color: var(--color-text); }
 
-/* ── Status badges ───────────────────────────────────────── */
+/* ── Status badges ───────────────────────────────────────────── */
 
 .badge {
-  display: inline-block;
-  font-size: var(--font-size-sm, 0.7rem);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
-  padding: 2px var(--space-xs);
-  border-radius: var(--radius-sm);
+  letter-spacing: var(--letter-spacing-label);
+  padding: 2px var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  display: inline-block;
   white-space: nowrap;
-  border: var(--border-width) solid transparent;
 }
 
 .badge_draft {
@@ -255,8 +248,8 @@
 }
 
 .badge_listed {
-  color: var(--color-text);
-  border-color: var(--color-text);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .badge_sold {
@@ -270,7 +263,7 @@
   opacity: 0.6;
 }
 
-/* ── Empty / error states ────────────────────────────────── */
+/* ── Empty / error states ────────────────────────────────────── */
 
 .emptyState {
   padding: var(--space-xl) 0;
@@ -287,9 +280,7 @@
   text-underline-offset: 3px;
 }
 
-.emptyLink:hover {
-  color: var(--color-text-secondary);
-}
+.emptyLink:hover { color: var(--color-text-secondary); }
 
 .errorState {
   padding: var(--space-md) 0;

@@ -1,6 +1,4 @@
-/* ============================================================
-   AdminArtworks -- artwork moderation table with filters
-   ============================================================ */
+/* AdminArtworks — flat industrial artwork moderation table */
 
 .page {
   display: flex;
@@ -12,31 +10,37 @@
   font-family: var(--font-family);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-heading);
   margin: 0;
-  line-height: var(--line-height-heading);
 }
 
-/* -- Filter bar -------------------------------------------------- */
+/* ── Filter bar ─────────────────────────────────────────────── */
 
 .filterBar {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
 
+.filterBar::-webkit-scrollbar { display: none; }
+
 .filterBtn {
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text-secondary);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);
-  line-height: 1;
+  white-space: nowrap;
+  min-height: var(--touch-target-min);
 }
 
 .filterBtn:hover {
@@ -50,39 +54,41 @@
   border-color: var(--color-text);
 }
 
-.filterBtnActive:hover {
-  opacity: 0.85;
-}
+.filterBtnActive:hover { opacity: 0.85; }
 
-/* -- Table ------------------------------------------------------- */
+/* ── Table ──────────────────────────────────────────────────── */
 
 .tableWrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border: var(--border-width) solid var(--color-border);
 }
+
+.tableWrap::-webkit-scrollbar { display: none; }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
 }
 
 .th {
-  text-align: left;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
-  font-size: var(--font-size-sm, 0.7rem);
-  padding: var(--space-sm) var(--space-sm);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
   border-bottom: var(--border-width) solid var(--color-border);
   white-space: nowrap;
+  font-weight: var(--font-weight-medium);
 }
 
 .td {
-  padding: var(--space-sm) var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
   border-bottom: var(--border-width) solid var(--color-border);
+  font-size: var(--text-sm);
   color: var(--color-text);
   vertical-align: middle;
   white-space: nowrap;
@@ -93,26 +99,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-.row:hover {
-  background: var(--color-surface);
-}
+.row:last-child .td { border-bottom: none; }
 
-.rowSkeleton {
-  pointer-events: none;
-}
+.rowSkeleton { pointer-events: none; }
 
-/* -- Status badges ----------------------------------------------- */
+/* ── Status badges ──────────────────────────────────────────── */
 
 .badge {
-  display: inline-block;
-  font-size: var(--font-size-sm, 0.7rem);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
-  padding: 2px var(--space-xs);
-  border-radius: var(--radius-sm);
+  letter-spacing: var(--letter-spacing-label);
+  padding: 2px var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  display: inline-block;
   white-space: nowrap;
-  border: var(--border-width) solid transparent;
 }
 
 .badge_draft {
@@ -121,8 +122,8 @@
 }
 
 .badge_listed {
-  color: var(--color-text);
-  border-color: var(--color-text);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .badge_sold {
@@ -136,45 +137,47 @@
   opacity: 0.6;
 }
 
-/* -- Action buttons ---------------------------------------------- */
+/* ── Action buttons ─────────────────────────────────────────── */
 
 .actionBtn {
-  font-family: var(--font-family);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);
   white-space: nowrap;
+  min-height: var(--touch-target-min);
 }
 
-.actionBtn:hover {
-  border-color: var(--color-text);
-}
+.actionBtn:hover { border-color: var(--color-text); }
 
 .actionBtnDanger {
   color: var(--color-error, #c0392b);
   border-color: var(--color-error, #c0392b);
 }
 
-.actionBtnDanger:hover {
-  opacity: 0.8;
-}
+.actionBtnDanger:hover { opacity: 0.8; }
 
-/* -- States ------------------------------------------------------ */
+/* ── States ─────────────────────────────────────────────────── */
 
 .emptyState {
   padding: var(--space-xl) 0;
   color: var(--color-text-secondary);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
 }
 
 .errorState {
   padding: var(--space-md) 0;
   color: var(--color-error, #c0392b);
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
 }
