@@ -22,7 +22,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           className={`${styles.input} ${error ? styles.inputError : ''}`}
           {...props}
         />
-        {error && <span className={styles.error}>{error}</span>}
+        {error && <span className={styles.errorMessage}>{error}</span>}
       </div>
     );
   }
