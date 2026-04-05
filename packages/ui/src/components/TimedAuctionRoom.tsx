@@ -11,7 +11,7 @@ interface TimedAuctionRoomProps {
   timeRemaining: number; // seconds
   bidHistory: BidEntry[];
   antiSnipeExtended?: boolean;
-  status: 'upcoming' | 'active' | 'sold' | 'unsold';
+  status: 'upcoming' | 'active' | 'sold' | 'unsold' | 'scheduled';
   onPlaceBid?: (amount: number) => void;
   bidLoading?: boolean;
   bidError?: string | null;
