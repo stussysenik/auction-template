@@ -1,27 +1,20 @@
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--grid-card-min-width), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-lg);
   padding: var(--space-md) 0;
 }
 
+.grid > * {
+  flex: 0 1 var(--grid-card-min-width);
+  max-width: 400px;
+}
+
 /* Single column on small mobile screens */
 @media (max-width: 639px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Two columns on tablet */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Three+ columns on desktop via auto-fill */
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(auto-fill, minmax(var(--grid-card-min-width), 1fr));
+  .grid > * {
+    flex: 0 1 100%;
+    max-width: 100%;
   }
 }

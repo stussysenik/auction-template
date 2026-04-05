@@ -2,6 +2,7 @@
   "name": "Dark Mode",
   "description": "Dark background with light text for low-light environments",
   "tokens": {
+    "--font-family-heading": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
     "--color-bg": "#121212",
     "--color-surface": "#1E1E1E",
     "--color-text": "#E0E0E0",

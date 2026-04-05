@@ -10,11 +10,12 @@
 }
 
 .title {
-  font-family: var(--font-family);
-  font-size: var(--text-2xl);
+  font-family: var(--font-family-heading);
+  font-size: clamp(var(--text-xl), 5vw, var(--text-3xl));
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
   margin: 0;
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);
+  overflow-wrap: break-word;
 }

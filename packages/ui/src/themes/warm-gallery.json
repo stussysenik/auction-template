@@ -2,6 +2,7 @@
   "name": "Warm Gallery",
   "description": "Earth tones inspired by natural gallery spaces",
   "tokens": {
+    "--font-family-heading": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
     "--color-bg": "#FAF7F2",
     "--color-surface": "#F5F0E8",
     "--color-text": "#2C1810",

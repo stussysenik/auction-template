@@ -2,6 +2,7 @@
   "name": "Default",
   "description": "MOMA-clean black and white",
   "tokens": {
+    "--font-family-heading": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
     "--color-bg": "#FFFFFF",
     "--color-surface": "#FFFFFF",
     "--color-text": "#000000",
