@@ -33,5 +33,26 @@ Rails.application.routes.draw do
 
     # Payment history for buyers and artists
     resources :payments, only: [:index, :show]
+
+    namespace :admin do
+      get "stats", to: "stats#show"
+      resources :artists, only: [:index] do
+        member do
+          patch :suspend
+          patch :unsuspend
+        end
+      end
+      resources :artworks, only: [:index] do
+        member do
+          post :force_archive
+        end
+      end
+      resources :auctions, only: [:index]
+      resources :users, only: [:index] do
+        member do
+          patch :role
+        end
+      end
+    end
   end
 end

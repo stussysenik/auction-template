@@ -13,6 +13,7 @@ class Artwork < ApplicationRecord
   validates :auction_mode, inclusion: { in: %w[timed live_drop open_bidding fixed_price] }, allow_nil: true
 
   scope :listed, -> { where(status: "listed") }
+  scope :visible, -> { joins(:artist).where(artists: { suspended: [false, nil] }) }
   scope :by_artist, ->(artist_id) { where(artist_id: artist_id) }
   scope :by_medium, ->(medium) { where(medium: medium) }
   scope :by_year_range, ->(start_year, end_year) { where(year: start_year..end_year) }

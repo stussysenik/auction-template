@@ -11,7 +11,7 @@ module Api
       owner_view = params[:artist_id].present? &&
                    current_user&.artist_id == params[:artist_id].to_i
 
-      artworks = owner_view ? Artwork.by_artist(params[:artist_id]) : Artwork.listed
+      artworks = owner_view ? Artwork.by_artist(params[:artist_id]) : Artwork.visible.listed
 
       artworks = artworks.by_artist(params[:artist_id]) if params[:artist_id].present? && !owner_view
       artworks = artworks.where(status: params[:status]) if params[:status].present?
@@ -52,6 +52,7 @@ module Api
       end
 
       @artwork = artist.artworks.build(artwork_params)
+      @artwork.status = "draft"
 
       if @artwork.save
         create_nested_images if params[:artwork][:images].present?
@@ -134,7 +135,7 @@ module Api
     def artwork_params
       params.require(:artwork).permit(
         :title, :description, :medium, :year, :dimensions,
-        :starting_price_cents, :currency, :status, :auction_mode
+        :starting_price_cents, :currency, :auction_mode
       )
     end
 
