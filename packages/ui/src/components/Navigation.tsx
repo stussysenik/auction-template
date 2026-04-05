@@ -48,6 +48,17 @@ export function Navigation() {
             </Link>
           </li>
         )}
+        {user?.role === 'admin' && (
+          <li>
+            <Link
+              to="/admin"
+              className={`${styles.link} ${location.pathname.startsWith('/admin') ? styles.linkActive : ''}`}
+              onClick={(e) => handleNav(e, '/admin')}
+            >
+              Admin
+            </Link>
+          </li>
+        )}
       </ul>
     </nav>
   );

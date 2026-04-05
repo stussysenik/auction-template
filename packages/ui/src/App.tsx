@@ -8,9 +8,16 @@ import { ArtworkManagement } from './views/ArtworkManagement';
 import { ArtworkCreateForm } from './views/ArtworkCreateForm';
 import { ArtworkEditForm } from './views/ArtworkEditForm';
 import { ProfileEditor } from './views/ProfileEditor';
+import { AdminOverview } from './views/admin/AdminOverview';
+import { AdminArtists } from './views/admin/AdminArtists';
+import { AdminArtworks } from './views/admin/AdminArtworks';
+import { AdminAuctions } from './views/admin/AdminAuctions';
+import { AdminUsers } from './views/admin/AdminUsers';
 import { Navigation } from './components/Navigation';
 import { DashboardLayout } from './components/DashboardLayout';
+import { AdminLayout } from './components/AdminLayout';
 import { RequireAuth } from './components/RequireAuth';
+import { RequireAdmin } from './components/RequireAdmin';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 function App() {
@@ -38,6 +45,21 @@ function App() {
               <Route path="/dashboard/artworks/new" element={<ArtworkCreateForm />} />
               <Route path="/dashboard/artworks/:id/edit" element={<ArtworkEditForm />} />
               <Route path="/dashboard/profile" element={<ProfileEditor />} />
+            </Route>
+
+            {/* Admin — requires role === "admin" */}
+            <Route
+              element={
+                <RequireAdmin>
+                  <AdminLayout />
+                </RequireAdmin>
+              }
+            >
+              <Route path="/admin" element={<AdminOverview />} />
+              <Route path="/admin/artists" element={<AdminArtists />} />
+              <Route path="/admin/artworks" element={<AdminArtworks />} />
+              <Route path="/admin/auctions" element={<AdminAuctions />} />
+              <Route path="/admin/users" element={<AdminUsers />} />
             </Route>
           </Routes>
         </ErrorBoundary>
