@@ -1,0 +1,26 @@
+.indicator {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* Scale-pop triggered when count changes */
+@keyframes inventoryPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.pop {
+  animation: inventoryPop var(--duration-fast, 150ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.soldOut {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-error);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-heading);
+}

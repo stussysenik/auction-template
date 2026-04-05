@@ -1,0 +1,69 @@
+.room {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.title {
+  font-family: var(--font-family);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--line-height-heading);
+}
+
+.statusBadge {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-secondary);
+}
+
+/* Price is the hero element — larger than bid displays */
+.priceDisplay {
+  text-align: center;
+  padding: var(--space-xl) 0;
+  border-top: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.priceLabel {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-heading);
+  margin-bottom: var(--space-xs);
+}
+
+.priceValue {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.inventoryRow {
+  display: flex;
+  justify-content: center;
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--color-error);
+  margin: 0;
+  text-align: center;
+}
