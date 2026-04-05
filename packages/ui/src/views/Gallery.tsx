@@ -34,7 +34,7 @@ export function Gallery() {
                 <div className={styles.container}>
                         <header className={styles.header}>
                                 <h1 className={styles.title}>MillerScottie</h1>
-                                <p className={styles.subtitle}>Live auctions &amp; collected works</p>
+                                <p className={styles.subtitle}>c/o MLSC Studio — Live Auctions &amp; Collected Works</p>
                         </header>
                         <GalleryGrid
                                 artworks={artworks}

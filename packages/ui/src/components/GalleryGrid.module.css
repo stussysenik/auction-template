@@ -1,21 +1,19 @@
-/* Base: mobile single-column layout */
+/* Lightning Grid — 1px gap, edge-to-edge mobile */
 .grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-lg);
-  padding: var(--space-md) 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+  border-top: var(--border-width) solid var(--color-border);
 }
 
-.grid > * {
-  flex: 0 1 100%;
-  max-width: 100%;
-}
-
-/* Desktop: multi-column card grid */
 @media (min-width: 640px) {
-  .grid > * {
-    flex: 0 1 var(--grid-card-min-width);
-    max-width: 400px;
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
