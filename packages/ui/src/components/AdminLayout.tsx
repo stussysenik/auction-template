@@ -48,6 +48,11 @@ export function AdminLayout() {
               Users
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/admin/theme" className={navLinkClass}>
+              Theme
+            </NavLink>
+          </li>
         </ul>
       </aside>
       <main className={styles.content}>

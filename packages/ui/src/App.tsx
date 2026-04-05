@@ -13,6 +13,7 @@ import { AdminArtists } from './views/admin/AdminArtists';
 import { AdminArtworks } from './views/admin/AdminArtworks';
 import { AdminAuctions } from './views/admin/AdminAuctions';
 import { AdminUsers } from './views/admin/AdminUsers';
+import { AdminThemeSettings } from './views/admin/AdminThemeSettings';
 import { Navigation } from './components/Navigation';
 import { DashboardLayout } from './components/DashboardLayout';
 import { AdminLayout } from './components/AdminLayout';
@@ -60,6 +61,7 @@ function App() {
               <Route path="/admin/artworks" element={<AdminArtworks />} />
               <Route path="/admin/auctions" element={<AdminAuctions />} />
               <Route path="/admin/users" element={<AdminUsers />} />
+              <Route path="/admin/theme" element={<AdminThemeSettings />} />
             </Route>
           </Routes>
         </ErrorBoundary>

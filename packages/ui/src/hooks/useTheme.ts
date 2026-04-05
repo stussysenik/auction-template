@@ -5,10 +5,15 @@
  * Theme object at runtime (e.g. loaded from their own API) and it will be
  * validated and applied exactly the same way.
  *
+ * On initialisation the hook checks localStorage for a saved `auction-theme-settings`
+ * entry and restores the persisted theme name, heading font, and heading scale so
+ * the admin's choices survive page reloads.
+ *
  * Usage:
  *   const { currentTheme, themeTokens, applyTheme, availableThemes } = useTheme();
  *   applyTheme('warm-gallery');          // built-in by name
  *   applyTheme({ name: 'Custom', tokens: { '--color-bg': '#fff' } }); // inline
+ *   applyTheme('default', { headingFont: 'serif', headingScale: 1.1 });
  */
 
 import { useState, useCallback } from 'react';
@@ -26,6 +31,26 @@ export type Theme = {
   tokens: Record<string, string>;
 };
 
+/**
+ * Options that augment an applied theme with typography overrides.
+ * These are stored in localStorage alongside the theme name.
+ */
+export type ThemeOptions = {
+  /** Which heading font stack to use. */
+  headingFont?: 'sans' | 'serif' | 'mono';
+  /** Multiplier for heading sizes, applied via --heading-scale. Range: 0.8 – 1.2 */
+  headingScale?: number;
+};
+
+/**
+ * Shape of the object persisted to localStorage under `auction-theme-settings`.
+ */
+type PersistedSettings = {
+  theme: string;
+  headingFont?: 'sans' | 'serif' | 'mono';
+  headingScale?: number;
+};
+
 // ---------------------------------------------------------------------------
 // Built-in registry
 // The map keys are the normalised lookup form: lowercase with spaces replaced
@@ -36,6 +61,18 @@ const BUILT_IN_THEMES: Record<string, Theme> = {
   'default': defaultJson as Theme,
   'warm-gallery': warmGalleryJson as Theme,
   'dark-mode': darkModeJson as Theme,
+};
+
+const STORAGE_KEY = 'auction-theme-settings';
+
+/**
+ * Font stacks for each heading font option.
+ * `sans` mirrors the default --font-family so it is intentionally neutral.
+ */
+const FONT_STACKS: Record<'sans' | 'serif' | 'mono', string> = {
+  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  serif: '"Playfair Display", Georgia, "Times New Roman", serif',
+  mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
 };
 
 /**
@@ -70,44 +107,118 @@ export function validateTheme(theme: unknown): theme is Theme {
 }
 
 // ---------------------------------------------------------------------------
+// LocalStorage helpers
+// ---------------------------------------------------------------------------
+
+function readPersistedSettings(): PersistedSettings | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as PersistedSettings;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Build a merged token map from a base theme plus optional typography overrides.
+ * Returns a new object — never mutates the source theme.
+ */
+function buildTokens(
+  base: Theme,
+  options?: ThemeOptions,
+): Record<string, string> {
+  const tokens = { ...base.tokens };
+
+  if (options?.headingFont) {
+    tokens['--font-family-heading'] = FONT_STACKS[options.headingFont];
+  }
+
+  if (options?.headingScale !== undefined) {
+    tokens['--heading-scale'] = String(options.headingScale);
+  }
+
+  return tokens;
+}
+
+// ---------------------------------------------------------------------------
 // Hook
 // ---------------------------------------------------------------------------
 
 export function useTheme(initialTheme: string | Theme = 'default') {
-  const resolveInitial = (): Theme => {
-    if (typeof initialTheme === 'string') {
-      return BUILT_IN_THEMES[normalise(initialTheme)] ?? BUILT_IN_THEMES['default']!;
+  /**
+   * Resolve the initial theme, preferring a saved localStorage entry when the
+   * caller did not provide an explicit non-default starting theme.
+   */
+  const resolveInitial = (): { theme: Theme; options: ThemeOptions } => {
+    // Check for persisted settings first (only when no override was passed by
+    // the caller, i.e. the caller used the default 'default' string).
+    const saved = readPersistedSettings();
+
+    if (saved && typeof initialTheme === 'string' && normalise(initialTheme) === 'default') {
+      const found = BUILT_IN_THEMES[normalise(saved.theme)] ?? BUILT_IN_THEMES['default']!;
+      return {
+        theme: found,
+        options: {
+          headingFont: saved.headingFont,
+          headingScale: saved.headingScale,
+        },
+      };
     }
-    return validateTheme(initialTheme) ? initialTheme : BUILT_IN_THEMES['default']!;
+
+    if (typeof initialTheme === 'string') {
+      return {
+        theme: BUILT_IN_THEMES[normalise(initialTheme)] ?? BUILT_IN_THEMES['default']!,
+        options: {},
+      };
+    }
+
+    return {
+      theme: validateTheme(initialTheme) ? initialTheme : BUILT_IN_THEMES['default']!,
+      options: {},
+    };
   };
 
-  const [activeTheme, setActiveTheme] = useState<Theme>(resolveInitial);
+  const initial = resolveInitial();
+
+  const [activeTheme, setActiveTheme] = useState<Theme>(initial.theme);
+  const [activeOptions, setActiveOptions] = useState<ThemeOptions>(initial.options);
 
   /**
-   * applyTheme — switch the active theme.
+   * applyTheme — switch the active theme, with optional typography overrides.
    *
    * @param nameOrJson - A built-in theme name (case-insensitive, kebab-case
    *   normalised) or a full Theme object. Invalid input is silently ignored.
+   * @param options - Optional heading font and scale overrides.
    */
-  const applyTheme = useCallback((nameOrJson: string | Theme) => {
+  const applyTheme = useCallback((nameOrJson: string | Theme, options?: ThemeOptions) => {
+    let resolved: Theme | undefined;
+
     if (typeof nameOrJson === 'string') {
-      const found = BUILT_IN_THEMES[normalise(nameOrJson)];
-      if (found) setActiveTheme(found);
-      return;
+      resolved = BUILT_IN_THEMES[normalise(nameOrJson)];
+    } else if (validateTheme(nameOrJson)) {
+      resolved = nameOrJson;
     }
-    if (validateTheme(nameOrJson)) {
-      setActiveTheme(nameOrJson);
-    }
+
+    if (!resolved) return;
+
+    setActiveTheme(resolved);
+    setActiveOptions(options ?? {});
   }, []);
+
+  // Merge base tokens with any active typography overrides.
+  const themeTokens = buildTokens(activeTheme, activeOptions);
 
   return {
     /** The display name of the currently active theme, e.g. "Warm Gallery". */
     currentTheme: activeTheme.name,
-    /** The CSS custom-property map for the active theme. */
-    themeTokens: activeTheme.tokens,
+    /** The CSS custom-property map for the active theme (including font/scale overrides). */
+    themeTokens,
     /** Switch to a different theme by name or inline Theme object. */
     applyTheme,
     /** Names of all built-in themes. */
     availableThemes: Object.values(BUILT_IN_THEMES).map((t) => t.name),
+    /** Currently active typography options. */
+    activeOptions,
   };
 }
