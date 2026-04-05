@@ -1,14 +1,15 @@
 /**
  * Storybook preview configuration.
  *
- * Adds a global theme switcher toolbar so every story can be previewed in
- * any of the three built-in white-label themes without touching story code.
+ * Applies the Lightning design system tokens by default (light mode).
+ * A theme toolbar lets you switch between Lightning (light) and Lightning Dark.
  */
 
 import React from 'react';
 import { definePreview, type Preview } from '@storybook/react-vite';
 import { ThemeProvider } from '../src/components/ThemeProvider';
 import '../src/tokens/base.css';
+import '../src/index.css';
 
 const preview: Preview = {
   globalTypes: {
@@ -18,9 +19,8 @@ const preview: Preview = {
         title: 'Theme',
         icon: 'paintbrush',
         items: [
-          { value: 'Default', title: 'Default' },
-          { value: 'Warm Gallery', title: 'Warm Gallery' },
-          { value: 'Dark Mode', title: 'Dark Mode' },
+          { value: 'Default', title: 'Lightning' },
+          { value: 'Dark Mode', title: 'Lightning Dark' },
         ],
         dynamicTitle: true,
       },

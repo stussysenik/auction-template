@@ -16,7 +16,7 @@ const MOCK_USER = {
 const MOCK_PROFILE = {
   id: 10,
   name: 'Mira Volkov',
-  bio: 'Moscow-born, Berlin-based. Volkov's work explores the tension between mortality and power through neo-baroque digital painting. Her pieces have been exhibited at the Hamburger Bahnhof and the Venice Biennale.',
+  bio: "Moscow-born, Berlin-based. Volkov's work explores the tension between mortality and power through neo-baroque digital painting. Her pieces have been exhibited at the Hamburger Bahnhof and the Venice Biennale.",
   nationality: 'DE',
   profile_image_url: 'https://placehold.co/120x120/f0f0f0/333?text=MV',
   stripe_connect_status: 'active',

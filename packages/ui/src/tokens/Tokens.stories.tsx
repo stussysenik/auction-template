@@ -1,5 +1,10 @@
 /**
- * Tokens.stories.tsx — Visual documentation for every design token.
+ * Tokens.stories.tsx — Visual documentation for every Lightning design token.
+ *
+ * Lightning palette: white background (#FFFFFF), monochrome grays, reflex
+ * green (#00FF47) accent. All radii are 0px (Abloh industrial flat). All
+ * shadows are "none" (elevation through border lines, not depth). Typography
+ * uses -apple-system stack for body and SF Mono for code.
  *
  * Renders color swatches, the typographic scale, the spacing scale,
  * elevation samples, border radii, and animation easings so designers
@@ -37,53 +42,64 @@ const label: React.CSSProperties = {
   fontFamily: 'var(--font-family-mono)',
 };
 
-/* ---------- Color tokens ---------- */
+/* ---------- Color tokens — Lightning palette ----------
+ * Light: #FFFFFF bg, #F7F7F7 surface, monochrome grays, #00FF47 accent
+ * Dark variant: #0A0A0A bg, #141414 surface, same green accent
+ */
 const colors = [
-  { token: '--color-bg', name: 'Background' },
-  { token: '--color-surface', name: 'Surface' },
-  { token: '--color-text', name: 'Text' },
-  { token: '--color-text-secondary', name: 'Text Secondary' },
-  { token: '--color-border', name: 'Border' },
-  { token: '--color-accent', name: 'Accent' },
-  { token: '--color-bid-highlight', name: 'Bid Highlight' },
-  { token: '--color-error', name: 'Error' },
-  { token: '--color-success', name: 'Success' },
-  { token: '--color-skeleton', name: 'Skeleton' },
-  { token: '--color-skeleton-shimmer', name: 'Skeleton Shimmer' },
+  { token: '--color-bg', name: 'Background', hint: '#FFFFFF / #0A0A0A' },
+  { token: '--color-surface', name: 'Surface', hint: '#F7F7F7 / #141414' },
+  { token: '--color-surface-elevated', name: 'Surface Elevated', hint: '#FFFFFF / #1A1A1A' },
+  { token: '--color-text', name: 'Text', hint: '#1A1A1A / #F0F0F0' },
+  { token: '--color-text-secondary', name: 'Text Secondary', hint: '#8C8C8C' },
+  { token: '--color-text-tertiary', name: 'Text Tertiary', hint: '#B3B3B3 / #555555' },
+  { token: '--color-border', name: 'Border', hint: '#E8E8E8 / #2A2A2A' },
+  { token: '--color-border-strong', name: 'Border Strong', hint: '#D0D0D0 / #404040' },
+  { token: '--color-accent', name: 'Accent — Reflex Green', hint: '#00FF47' },
+  { token: '--color-accent-hover', name: 'Accent Hover', hint: '#00E03F / #33FF6E' },
+  { token: '--color-bid-highlight', name: 'Bid Highlight', hint: '#00FF47' },
+  { token: '--color-error', name: 'Error', hint: '#DC2626' },
+  { token: '--color-success', name: 'Success', hint: '#00FF47' },
+  { token: '--color-skeleton', name: 'Skeleton', hint: '#F0F0F0 / #1A1A1A' },
+  { token: '--color-skeleton-shimmer', name: 'Skeleton Shimmer', hint: '#E8E8E8 / #2A2A2A' },
 ];
 
-function ColorSwatch({ token, name }: { token: string; name: string }) {
-  const isDark = token === '--color-text' || token === '--color-accent' || token === '--color-bid-highlight';
+function ColorSwatch({ token, name, hint }: { token: string; name: string; hint: string }) {
   return (
-    <div style={{ width: 120, textAlign: 'center' }}>
+    <div style={{ width: 140, textAlign: 'center' }}>
       <div
         style={{
           width: 80,
           height: 80,
-          borderRadius: 'var(--radius-md)',
+          borderRadius: 0,
           backgroundColor: `var(${token})`,
           border: '1px solid var(--color-border)',
           margin: '0 auto',
         }}
       />
-      <div style={{ ...label, fontWeight: 500, color: isDark ? undefined : 'var(--color-text-secondary)' }}>
+      <div style={{ ...label, fontWeight: 500, marginTop: '0.5rem', color: 'var(--color-text)' }}>
         {name}
       </div>
       <div style={label}>{token}</div>
+      <div style={{ ...label, opacity: 0.6, fontSize: '0.625rem' }}>{hint}</div>
     </div>
   );
 }
 
-/* ---------- Typography scale ---------- */
+/* ---------- Typography scale — Lightning system ----------
+ * Base: -apple-system stack. Scale uses fixed rem values (not major-third ratio).
+ * New tokens: --text-hero (80px), --letter-spacing-label, --font-weight-black
+ */
 const typeScale = [
-  { token: '--text-3xl', label: '3xl (48.83px)' },
-  { token: '--text-2xl', label: '2xl (39.06px)' },
-  { token: '--text-xl', label: 'xl (31.25px)' },
-  { token: '--text-lg', label: 'lg (25px)' },
+  { token: '--text-hero', label: 'hero (80px)', note: 'new' },
+  { token: '--text-3xl', label: '3xl (56px)' },
+  { token: '--text-2xl', label: '2xl (40px)' },
+  { token: '--text-xl', label: 'xl (32px)' },
+  { token: '--text-lg', label: 'lg (24px)' },
   { token: '--text-md', label: 'md (20px)' },
   { token: '--text-base', label: 'base (16px)' },
-  { token: '--text-sm', label: 'sm (12.8px)' },
-  { token: '--text-xs', label: 'xs (10.24px)' },
+  { token: '--text-sm', label: 'sm (13px)' },
+  { token: '--text-xs', label: 'xs (11px)' },
 ];
 
 /* ---------- Spacing scale ---------- */
@@ -95,20 +111,26 @@ const spaces = [
   { token: '--space-xl', label: 'xl (32px)', px: 32 },
   { token: '--space-2xl', label: '2xl (48px)', px: 48 },
   { token: '--space-3xl', label: '3xl (64px)', px: 64 },
+  { token: '--space-4xl', label: '4xl (96px)', px: 96 },
 ];
 
-/* ---------- Elevation ---------- */
+/* ---------- Elevation — ALL "none" in Lightning ----------
+ * Lightning uses border lines for visual separation, not box-shadows.
+ * This is the Abloh/Off-White industrial aesthetic: flat surfaces only.
+ */
 const shadows = [
-  { token: '--shadow-sm', label: 'Small' },
-  { token: '--shadow-md', label: 'Medium' },
-  { token: '--shadow-lg', label: 'Large' },
+  { token: '--shadow-sm', label: 'Small', value: 'none' },
+  { token: '--shadow-md', label: 'Medium', value: 'none' },
+  { token: '--shadow-lg', label: 'Large', value: 'none' },
 ];
 
-/* ---------- Border Radius ---------- */
+/* ---------- Border Radius — ALL 0px in Lightning ----------
+ * Zero radius is intentional: hard corners, industrial, no softness.
+ */
 const radii = [
-  { token: '--radius-sm', label: 'sm (2px)' },
-  { token: '--radius-md', label: 'md (4px)' },
-  { token: '--radius-lg', label: 'lg (8px)' },
+  { token: '--radius-sm', label: 'sm — 0px' },
+  { token: '--radius-md', label: 'md — 0px' },
+  { token: '--radius-lg', label: 'lg — 0px' },
 ];
 
 /* ---------- Animation easings ---------- */
@@ -120,11 +142,11 @@ const easings = [
 
 const durations = [
   { token: '--duration-instant', label: 'Instant (0ms)' },
-  { token: '--duration-fast', label: 'Fast (150ms)' },
-  { token: '--duration-base', label: 'Base (300ms)' },
-  { token: '--duration-slow', label: 'Slow (500ms)' },
-  { token: '--duration-image-reveal', label: 'Image Reveal (400ms)' },
-  { token: '--duration-theme-switch', label: 'Theme Switch (200ms)' },
+  { token: '--duration-fast', label: 'Fast (120ms)' },
+  { token: '--duration-base', label: 'Base (240ms)' },
+  { token: '--duration-slow', label: 'Slow (400ms)' },
+  { token: '--duration-image-reveal', label: 'Image Reveal (300ms)' },
+  { token: '--duration-theme-switch', label: 'Theme Switch (150ms)' },
 ];
 
 /* ================================================================== */
@@ -134,7 +156,11 @@ function TokensPage() {
     <div style={{ padding: 'var(--space-xl)', backgroundColor: 'var(--color-bg)', minHeight: '100vh' }}>
       {/* Colors */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Color</h2>
+        <h2 style={heading}>Color — Lightning Palette</h2>
+        <p style={{ ...label, marginBottom: '1.5rem', fontSize: 'var(--text-sm)' }}>
+          Light: #FFFFFF background, monochrome grays, #00FF47 reflex green accent.
+          Dark variant inverts the surface stack while keeping the same green.
+        </p>
         <div style={grid}>
           {colors.map((c) => (
             <ColorSwatch key={c.token} {...c} />
@@ -144,7 +170,7 @@ function TokensPage() {
 
       {/* Typography */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Typography Scale (Major Third 1.25)</h2>
+        <h2 style={heading}>Typography — -apple-system Stack</h2>
         {typeScale.map((t) => (
           <div key={t.token} style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'baseline', gap: '1rem' }}>
             <span
@@ -153,12 +179,29 @@ function TokensPage() {
                 fontWeight: 'var(--font-weight-bold)',
                 lineHeight: 'var(--line-height-heading)',
                 fontFamily: 'var(--font-family)',
+                letterSpacing: 'var(--letter-spacing-heading)',
               }}
             >
               Auction
             </span>
             <span style={label}>{t.label}</span>
             <span style={{ ...label, opacity: 0.6 }}>{t.token}</span>
+            {t.note && (
+              <span
+                style={{
+                  ...label,
+                  backgroundColor: 'var(--color-accent)',
+                  color: '#1A1A1A',
+                  padding: '1px 6px',
+                  fontSize: '0.625rem',
+                  fontWeight: 700,
+                  letterSpacing: 'var(--letter-spacing-label)',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {t.note}
+              </span>
+            )}
           </div>
         ))}
         <div style={{ marginTop: '1.5rem' }}>
@@ -166,9 +209,37 @@ function TokensPage() {
             Font Weights
           </h3>
           <div style={{ display: 'flex', gap: '2rem', fontFamily: 'var(--font-family)', fontSize: 'var(--text-md)' }}>
-            <span style={{ fontWeight: 400 }}>Normal (400)</span>
-            <span style={{ fontWeight: 500 }}>Medium (500)</span>
-            <span style={{ fontWeight: 700 }}>Bold (700)</span>
+            <span style={{ fontWeight: 400 }}>Normal (400) — --font-weight-normal</span>
+            <span style={{ fontWeight: 500 }}>Medium (500) — --font-weight-medium</span>
+            <span style={{ fontWeight: 700 }}>Bold (700) — --font-weight-bold</span>
+            <span style={{ fontWeight: 900 }}>Black (900) — --font-weight-black</span>
+          </div>
+        </div>
+        <div style={{ marginTop: '1.5rem' }}>
+          <h3 style={{ ...heading, fontSize: 'var(--text-base)', borderBottom: 'none', marginBottom: '0.5rem' }}>
+            Letter Spacing
+          </h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontFamily: 'var(--font-family)', fontSize: 'var(--text-base)' }}>
+            <div>
+              <span style={{ letterSpacing: 'var(--letter-spacing-heading)' }}>Heading — tight (-0.04em)</span>
+              <span style={label}> --letter-spacing-heading</span>
+            </div>
+            <div>
+              <span style={{ letterSpacing: 'var(--letter-spacing-body)' }}>Body — normal (0)</span>
+              <span style={label}> --letter-spacing-body</span>
+            </div>
+            <div>
+              <span style={{ letterSpacing: 'var(--letter-spacing-label)', textTransform: 'uppercase', fontSize: 'var(--text-sm)' }}>LABEL — WIDE (0.12em)</span>
+              <span style={label}> --letter-spacing-label</span>
+            </div>
+          </div>
+        </div>
+        <div style={{ marginTop: '1.5rem' }}>
+          <h3 style={{ ...heading, fontSize: 'var(--text-base)', borderBottom: 'none', marginBottom: '0.5rem' }}>
+            Mono Stack — SF Mono
+          </h3>
+          <div style={{ fontFamily: 'var(--font-family-mono)', fontSize: 'var(--text-base)' }}>
+            "SF Mono", SFMono-Regular, ui-monospace, Menlo, monospace — --font-family-mono
           </div>
         </div>
       </section>
@@ -184,7 +255,7 @@ function TokensPage() {
                   width: `var(${s.token})`,
                   height: 24,
                   backgroundColor: 'var(--color-accent)',
-                  borderRadius: 'var(--radius-sm)',
+                  borderRadius: 0,
                   flexShrink: 0,
                 }}
               />
@@ -198,7 +269,11 @@ function TokensPage() {
 
       {/* Elevation */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Elevation</h2>
+        <h2 style={heading}>Elevation — Flat (no shadows)</h2>
+        <p style={{ ...label, marginBottom: '1rem', fontSize: 'var(--text-sm)' }}>
+          All shadow tokens resolve to <strong>none</strong>. Lightning uses 1px borders for
+          visual separation — depth through line, not shadow.
+        </p>
         <div style={grid}>
           {shadows.map((s) => (
             <div
@@ -211,7 +286,7 @@ function TokensPage() {
                 justifyContent: 'center',
                 backgroundColor: 'var(--color-surface)',
                 boxShadow: `var(${s.token})`,
-                borderRadius: 'var(--radius-md)',
+                borderRadius: 0,
                 border: '1px solid var(--color-border)',
               }}
             >
@@ -220,6 +295,7 @@ function TokensPage() {
                   {s.label}
                 </div>
                 <div style={label}>{s.token}</div>
+                <div style={{ ...label, color: 'var(--color-accent)', fontWeight: 700 }}>{s.value}</div>
               </div>
             </div>
           ))}
@@ -228,7 +304,11 @@ function TokensPage() {
 
       {/* Border Radius */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Border Radius</h2>
+        <h2 style={heading}>Border Radius — 0px (Industrial Flat)</h2>
+        <p style={{ ...label, marginBottom: '1rem', fontSize: 'var(--text-sm)' }}>
+          All radius tokens are 0px. Hard corners reinforce the Abloh/Off-White
+          industrial aesthetic. No softness, no rounding.
+        </p>
         <div style={grid}>
           {radii.map((r) => (
             <div key={r.token} style={{ textAlign: 'center' }}>
@@ -260,7 +340,7 @@ function TokensPage() {
               style={{
                 padding: '0.5rem 1rem',
                 border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-md)',
+                borderRadius: 0,
                 fontFamily: 'var(--font-family-mono)',
                 fontSize: 'var(--text-sm)',
               }}
@@ -280,7 +360,7 @@ function TokensPage() {
               style={{
                 padding: '0.75rem 1rem',
                 border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-md)',
+                borderRadius: 0,
                 textAlign: 'center',
               }}
             >
@@ -308,28 +388,33 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Default: Story = {
+/** Lightning light mode — #FFFFFF bg, #00FF47 reflex green, 0px radii, no shadows */
+export const LightningLight: Story = {
+  name: 'Lightning (Light)',
   render: () => <TokensPage />,
 };
 
-export const Inverted: Story = {
+/** Lightning dark mode — #0A0A0A bg, same #00FF47 green, same flat geometry */
+export const LightningDark: Story = {
+  name: 'Lightning Dark',
   render: () => <TokensPage />,
   decorators: [
     (Story) => (
-      <div data-theme="inverted">
+      <div data-theme="dark">
         <Story />
       </div>
     ),
   ],
 };
 
+/** Side-by-side comparison of both Lightning variants */
 export const SideBySide: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
       <div>
         <TokensPage />
       </div>
-      <div data-theme="inverted">
+      <div data-theme="dark">
         <TokensPage />
       </div>
     </div>
