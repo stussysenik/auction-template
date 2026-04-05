@@ -98,9 +98,10 @@
 
 /* ── Artwork row ─────────────────────────────────────────── */
 
+/* Base: mobile layout — 4-column grid, price hidden */
 .row {
   display: grid;
-  grid-template-columns: 3rem 1fr auto auto auto;
+  grid-template-columns: 3rem 1fr auto auto;
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-sm) 0;
@@ -108,14 +109,14 @@
   min-height: var(--touch-target-min);
 }
 
-/* On narrow screens collapse price; on very narrow, only show essential cols */
-@media (max-width: 600px) {
+/* Desktop: 5-column grid with price visible */
+@media (min-width: 640px) {
   .row {
-    grid-template-columns: 3rem 1fr auto auto;
+    grid-template-columns: 3rem 1fr auto auto auto;
   }
 
   .rowPrice {
-    display: none;
+    display: block;
   }
 }
 
@@ -168,8 +169,9 @@
   color: var(--color-error, #c0392b);
 }
 
-/* Price */
+/* Price — hidden on mobile, shown via min-width query above */
 .rowPrice {
+  display: none;
   font-family: var(--font-family-mono);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);

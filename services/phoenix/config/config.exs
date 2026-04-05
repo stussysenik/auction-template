@@ -15,6 +15,9 @@ config :auction,
 config :auction, Auction.Repo,
   migration_source: "ecto_schema_migrations"
 
+# Redis connection URL (overridden in runtime.exs for prod)
+config :auction, :redis_url, "redis://localhost:6379"
+
 # Configure the endpoint
 config :auction, AuctionWeb.Endpoint,
   url: [host: "localhost"],

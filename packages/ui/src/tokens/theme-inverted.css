@@ -1,0 +1,14 @@
+[data-theme="inverted"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAFA;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #666666;
+  --color-border: #E5E5E5;
+  --color-accent: #E83A2D;
+  --color-accent-hover: #FF4D3A;
+  --color-bid-highlight: #E83A2D;
+  --color-skeleton: #f0f0f0;
+  --color-skeleton-shimmer: #e0e0e0;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+}

@@ -33,7 +33,7 @@ export class ArtworkDetailPage extends BasePage {
   }
 
   async goto(artworkId: number) {
-    await this.navigate(`/artwork/${artworkId}`);
+    await this.navigate(`/artworks/${artworkId}`);
   }
 
   async placeBid(amount: number) {

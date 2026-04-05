@@ -18,4 +18,13 @@
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);
   overflow-wrap: break-word;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: var(--space-xs) 0 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

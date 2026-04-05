@@ -27,7 +27,7 @@ export class ArtistPage extends BasePage {
   }
 
   async goto(artistSlug: string) {
-    await this.navigate(`/artist/${artistSlug}`);
+    await this.navigate(`/artists/${artistSlug}`);
   }
 
   async getArtworkCount() {

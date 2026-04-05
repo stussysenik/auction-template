@@ -3,9 +3,11 @@
 declare const self: ServiceWorkerGlobalScope;
 
 const CACHE_NAME = 'auction-v1';
+const OFFLINE_URL = '/offline';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  OFFLINE_URL,
 ];
 
 /**
@@ -49,6 +51,16 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request).catch(() =>
         caches.match(request).then((cached) => cached || new Response('Offline', { status: 503 }))
+      )
+    );
+    return;
+  }
+
+  // Navigation requests: network-first, offline fallback
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).catch(() =>
+        caches.match(OFFLINE_URL).then((cached) => cached || new Response('Offline', { status: 503 }))
       )
     );
     return;

@@ -1,21 +1,24 @@
 /* ==========================================================================
-   Auction Platform — Design Tokens
-   MOMA-clean, B&W, typography-first, white-label ready
+   MLSC Auctions — Design Tokens
+   Dark achromatic surfaces (dcal) + MLSC warm red accent
+   Art is the color, UI is the canvas.
    ========================================================================== */
 
 :root {
-  /* === Color === */
-  --color-bg: #ffffff;
-  --color-surface: #ffffff;
-  --color-text: #000000;
-  --color-text-secondary: #666666;
-  --color-border: #e5e5e5;
-  --color-accent: #000000;
-  --color-bid-highlight: #000000;
-  --color-error: #dc2626;
-  --color-success: #16a34a;
-  --color-skeleton: #f0f0f0;
-  --color-skeleton-shimmer: #e0e0e0;
+  /* === Color — dcal achromatic palette + MLSC brand === */
+  --color-bg: #1A1A1A;              /* dcal surface0 — deepest background */
+  --color-surface: #242424;          /* dcal surface1 — cards, panels */
+  --color-text: #EBEBEB;             /* dcal textPrimary — 92% white */
+  --color-text-secondary: #A3A3A3;   /* dcal textSecondary */
+  --color-border: #383838;           /* dcal surface3 */
+  --color-accent: #E83A2D;           /* MLSC brand red-orange */
+  --color-accent-hover: #FF4D3A;     /* lighter accent for hover states */
+  --color-bid-highlight: #E83A2D;
+  --color-error: #C47070;            /* dcal channelR — desaturated red */
+  --color-success: #6BB06B;          /* dcal channelG */
+  --color-live: #E83A2D;             /* MLSC brand red — live auction indicators */
+  --color-skeleton: #2E2E2E;         /* dcal surface2 */
+  --color-skeleton-shimmer: #383838;
 
   /* === Typography === */
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -55,6 +58,7 @@
   /* === Touch / Interactive === */
   --touch-target-min: 44px;
   --focus-ring: 0 0 0 2px var(--color-accent);
+  --color-focus-ring: rgba(232, 58, 45, 0.4);
 
   /* === Breakpoints (reference only — use in media queries) === */
   --bp-sm: 640px;
@@ -81,28 +85,34 @@
   --container-padding: var(--space-md);
 
   /* === Elevation === */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
 
   /* === Border === */
   --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
   --border-width: 1px;
 }
 
-/* === Inverted theme === */
+/* === Inverted theme (light mode) === */
 [data-theme="inverted"] {
-  --color-bg: #000000;
-  --color-surface: #111111;
-  --color-text: #ffffff;
-  --color-text-secondary: #999999;
-  --color-border: #333333;
-  --color-accent: #ffffff;
-  --color-bid-highlight: #ffffff;
-  --color-skeleton: #1a1a1a;
-  --color-skeleton-shimmer: #2a2a2a;
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAFA;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #666666;
+  --color-border: #E5E5E5;
+  --color-accent: #E83A2D;
+  --color-accent-hover: #FF4D3A;
+  --color-bid-highlight: #E83A2D;
+  --color-skeleton: #f0f0f0;
+  --color-skeleton-shimmer: #e0e0e0;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* === Reduced motion === */

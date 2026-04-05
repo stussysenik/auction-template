@@ -35,6 +35,15 @@ if database_url = System.get_env("DATABASE_URL") do
     socket_options: maybe_ipv6
 end
 
+# Redis URL — override via REDIS_URL env var (required in docker-compose)
+config :auction, :redis_url, System.get_env("REDIS_URL") || "redis://localhost:6379"
+
+# Shared HMAC secret for verifying Rails-signed session cookies.
+# Must match AUTH_SECRET in the Rails SessionService.
+config :auction, :auth_secret,
+  System.get_env("AUTH_SECRET") ||
+    "dev-secret-key-min-64-bytes-long-for-hmac-sha256-signing-purposes"
+
 if config_env() == :prod do
   unless System.get_env("DATABASE_URL") do
     raise """

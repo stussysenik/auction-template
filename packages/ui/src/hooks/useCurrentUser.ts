@@ -20,6 +20,17 @@ interface UseCurrentUserReturn {
 }
 
 /**
+ * Mock admin user returned in Vite dev mode when the Rails backend is
+ * unreachable. Lets /admin and /dashboard routes work without a running API.
+ */
+const DEV_USER: CurrentUser = {
+  id: 0,
+  email: 'dev@mlscstudio.com',
+  role: 'admin',
+  artist: { id: 1, name: 'MillerScottie' },
+};
+
+/**
  * Module-level cache so multiple components calling this hook share a single
  * fetch per session. Once resolved, the result is reused without re-fetching.
  */
@@ -35,9 +46,10 @@ function fetchCurrentUser(): Promise<CurrentUser | null> {
       return cachedUser;
     })
     .catch(() => {
-      // 401 or network error — treat as unauthenticated
-      cachedUser = null;
-      return null;
+      // 401 or network error — in dev mode fall back to a mock admin user
+      // so /admin and /dashboard routes work without a running Rails backend.
+      cachedUser = import.meta.env.DEV ? DEV_USER : null;
+      return cachedUser;
     });
 
   return fetchPromise;

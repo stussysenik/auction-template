@@ -232,7 +232,8 @@ export function ArtworkEditForm() {
   // ── Fetch artwork on mount ──────────────────────────────────────────────────
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || userLoading) return;
+    if (!user) return; // RequireAuth will redirect
 
     setFetchLoading(true);
     setFetchError(null);
@@ -265,6 +266,8 @@ export function ArtworkEditForm() {
           return;
         }
 
+        loadedArtistIdRef.current = artwork.artist_id;
+
         const { width, height } = parseDimensions(artwork.dimensions ?? "");
         const sortedImages = [...(artwork.artwork_images ?? [])].sort(
           (a, b) => a.position - b.position,
@@ -295,8 +298,7 @@ export function ArtworkEditForm() {
       .finally(() => {
         setFetchLoading(false);
       });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]); // intentionally omit user/navigate — ownership re-checked below
+  }, [id, userLoading, user, navigate]);
 
   // Secondary ownership guard: once user resolves after the artwork is already
   // loaded, re-check. We store artist_id in a ref to avoid re-fetch.

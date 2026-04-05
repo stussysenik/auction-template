@@ -30,3 +30,7 @@ config :phoenix, :plug_init_mode, :runtime
 # Sort query params output of verified routes for robust url comparisons
 config :phoenix,
   sort_verified_routes_query_params: true
+
+# Shared HMAC secret for verifying Rails-signed session cookies in tests
+config :auction, :auth_secret,
+  "test-secret-key-min-64-bytes-long-for-hmac-sha256-signing-purposes-in-test"

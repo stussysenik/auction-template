@@ -308,12 +308,10 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-/** All design tokens rendered on a single page. */
 export const Default: Story = {
   render: () => <TokensPage />,
 };
 
-/** Inverted (dark) theme tokens. */
 export const Inverted: Story = {
   render: () => <TokensPage />,
   decorators: [
@@ -323,4 +321,20 @@ export const Inverted: Story = {
       </div>
     ),
   ],
+};
+
+export const SideBySide: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
+      <div>
+        <TokensPage />
+      </div>
+      <div data-theme="inverted">
+        <TokensPage />
+      </div>
+    </div>
+  ),
+  parameters: {
+    layout: 'fullscreen',
+  },
 };

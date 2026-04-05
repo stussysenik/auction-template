@@ -54,7 +54,7 @@ export function useBid({ currentPrice, minIncrement, send }: UseBidOptions): Use
     setError(null);
 
     try {
-      send('bid:place', { amount });
+      send('new_bid', { amount });
       setBidAmount('');
     } catch {
       setError('Failed to place bid. Please try again.');

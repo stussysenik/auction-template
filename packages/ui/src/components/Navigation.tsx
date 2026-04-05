@@ -16,7 +16,7 @@ export function Navigation() {
   return (
     <nav className={styles.nav}>
       <Link to="/" className={styles.logo} onClick={(e) => handleNav(e, '/')}>
-        AUCTION
+        MLSC AUCTIONS
       </Link>
       <ul className={styles.links}>
         <li>

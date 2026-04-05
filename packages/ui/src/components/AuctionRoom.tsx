@@ -86,25 +86,25 @@ export function AuctionRoom({
   return (
     <div className={styles.room}>
       <header className={styles.header}>
-        <h2 className={styles.title}>{artworkTitle}</h2>
+        <h2 className={styles.title} data-testid="artwork-title">{artworkTitle}</h2>
         <div className={styles.status}>
           {isActive ? (
-            <span className={`${styles.timer} ${displayTime <= 60 ? styles.timerUrgent : ''}`}>
+            <span className={`${styles.timer} ${displayTime <= 60 ? styles.timerUrgent : ''}`} data-testid="auction-timer">
               {formatTime(displayTime)}
             </span>
           ) : (
-            <span className={styles.statusBadge}>{status}</span>
+            <span className={styles.statusBadge} data-testid="status-badge">{status}</span>
           )}
         </div>
       </header>
 
       <div className={`${styles.priceDisplay} ${priceAnimating ? 'bid-pop' : ''}`}>
         <span className={styles.priceLabel}>Current Bid</span>
-        <span className={styles.priceValue}>${currentPrice.toLocaleString()}</span>
+        <span className={styles.priceValue} data-testid="current-price">${currentPrice.toLocaleString()}</span>
       </div>
 
       {antiSnipeExtended && (
-        <div className={styles.antiSnipe}>
+        <div className={styles.antiSnipe} data-testid="anti-snipe-banner">
           Time extended — anti-snipe protection active
         </div>
       )}
@@ -120,11 +120,13 @@ export function AuctionRoom({
             min={minBid}
             step={minIncrement}
             error={bidError || undefined}
+            data-testid="bid-input"
           />
           <Button
             type="submit"
             variant="primary"
             disabled={bidLoading || !bidAmount || parseFloat(bidAmount) < minBid}
+            data-testid="place-bid"
           >
             {bidLoading ? 'Placing...' : 'Place Bid'}
           </Button>
@@ -136,7 +138,7 @@ export function AuctionRoom({
         {bidHistory.length === 0 ? (
           <p className={styles.emptyHistory}>No bids yet</p>
         ) : (
-          <ul className={styles.historyList}>
+          <ul className={styles.historyList} data-testid="bid-history">
             {bidHistory.map((bid) => (
               <li key={bid.id} className={`${styles.historyItem} slide-in`}>
                 <span className={styles.bidder}>{bid.bidder_alias}</span>

@@ -1,4 +1,4 @@
-.PHONY: up down setup test lint phoenix rails ui e2e
+.PHONY: up down setup test lint dev phoenix rails ui e2e
 
 # === Docker Compose ===
 up:
@@ -23,6 +23,9 @@ setup-e2e:
 	cd e2e && npm install
 
 # === Dev Servers (local) ===
+dev:
+	npm run dev
+
 phoenix:
 	cd services/phoenix && mix phx.server
 

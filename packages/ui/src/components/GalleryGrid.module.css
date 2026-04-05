@@ -1,3 +1,4 @@
+/* Base: mobile single-column layout */
 .grid {
   display: flex;
   flex-wrap: wrap;
@@ -7,14 +8,14 @@
 }
 
 .grid > * {
-  flex: 0 1 var(--grid-card-min-width);
-  max-width: 400px;
+  flex: 0 1 100%;
+  max-width: 100%;
 }
 
-/* Single column on small mobile screens */
-@media (max-width: 639px) {
+/* Desktop: multi-column card grid */
+@media (min-width: 640px) {
   .grid > * {
-    flex: 0 1 100%;
-    max-width: 100%;
+    flex: 0 1 var(--grid-card-min-width);
+    max-width: 400px;
   }
 }

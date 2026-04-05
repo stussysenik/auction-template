@@ -1,21 +1,23 @@
+/* Base: mobile layout — collapsed sidebar as horizontal bar */
 .layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
   min-height: calc(100vh - var(--nav-height, 64px));
   align-items: start;
 }
 
 .sidebar {
-  position: sticky;
-  top: 0;
-  height: calc(100vh - var(--nav-height, 64px));
+  position: static;
+  height: auto;
   overflow-y: auto;
   background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
-  padding: var(--space-lg) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
 }
 
 .sidebarTitle {
+  display: none;
   font-family: var(--font-family);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-bold);
@@ -28,8 +30,9 @@
 
 .nav {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
+  flex-direction: row;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -48,6 +51,7 @@
   transition: color var(--duration-fast) var(--ease-out),
     background var(--duration-fast) var(--ease-out);
   min-height: var(--touch-target-min);
+  white-space: nowrap;
 }
 
 .navLink:hover {
@@ -62,40 +66,41 @@
 }
 
 .content {
-  padding: var(--space-lg);
+  padding: var(--space-md);
   min-width: 0;
 }
 
-/* Responsive: collapse sidebar to horizontal bar above content */
-@media (max-width: 767px) {
+/* Desktop: sidebar layout */
+@media (min-width: 768px) {
   .layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: none;
   }
 
   .sidebar {
-    position: static;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-sm) var(--space-md);
+    position: sticky;
+    top: 0;
+    height: calc(100vh - var(--nav-height, 64px));
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    padding: var(--space-lg) var(--space-md);
   }
 
   .sidebarTitle {
-    display: none;
+    display: block;
   }
 
   .nav {
-    flex-direction: row;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: var(--space-xs);
+    flex-wrap: nowrap;
   }
 
   .navLink {
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .content {
-    padding: var(--space-md);
+    padding: var(--space-lg);
   }
 }

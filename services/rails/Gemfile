@@ -44,6 +44,9 @@ gem "stripe"
 # Pagination
 gem "kaminari"
 
+# Redis for pub/sub event streaming from auction engine
+gem "redis", "~> 5.0"
+
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 

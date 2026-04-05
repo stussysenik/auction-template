@@ -33,7 +33,7 @@ export class AuctionRoomPage extends BasePage {
   }
 
   async goto(auctionId: number) {
-    await this.navigate(`/auction/${auctionId}`);
+    await this.navigate(`/auctions/${auctionId}`);
   }
 
   async placeBid(amount: number) {

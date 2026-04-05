@@ -5,6 +5,11 @@ defmodule AuctionWeb.Router do
     plug :accepts, ["json"]
   end
 
+  # Health check — no auth, no pipeline overhead
+  scope "/api", AuctionWeb do
+    get "/health", HealthController, :index
+  end
+
   scope "/api", AuctionWeb do
     pipe_through :api
 

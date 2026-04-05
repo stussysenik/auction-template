@@ -17,14 +17,35 @@ Tracking what has been built, what works, and what is next for the white-label l
 
 ## Current State
 
-**Version:** 0.0.1-dev
+**Version:** 0.1.0-dev
 **Branch:** `main`
 **Last Updated:** 2026-04-04
-**Status:** Project initialized. OpenSpec proposal drafted. Foundation docs in progress.
+**Status:** Platform scaffolded end-to-end. All services boot. Cross-service communication wired via Redis pub/sub. PWA installable. White-label theming proven.
 
 ---
 
 ## Completed Milestones
+
+### v0.1.0 -- Platform Integration (2026-04-04)
+- [x] Phoenix auction engine with GenServer-per-auction isolation
+- [x] Redis pub/sub for cross-service event streaming (Phoenix → Rails)
+- [x] HMAC-SHA256 shared cookie auth between Phoenix and Rails
+- [x] Channel authorization (artists close own auctions only)
+- [x] Channel join returns last 10 bids for reconnect state sync
+- [x] Health check endpoints (Phoenix /api/health, Rails /up)
+- [x] React PWA with manifest.json, icons, service worker registration
+- [x] View Transitions API for smooth page navigation
+- [x] Pretext canvas-based text measurement in GalleryGrid
+- [x] White-label theme override proven (inverted theme CSS)
+- [x] Navigation component with view transitions
+- [x] ErrorBoundary component for graceful failure rendering
+- [x] Offline fallback page served by service worker
+- [x] Seed data: 3 artists, 5 artworks with color extraction
+- [x] Real-time WebSocket wiring in AuctionRoomView
+- [x] Playwright E2E tests: smoke, buyer flow, auction lifecycle, PWA, navigation, theme, error boundary
+- [x] Cypress component tests: ArtworkCard, ColorPalette, GalleryGrid, ErrorBoundary, ThemeSwitching
+- [x] data-testid attributes on all components for E2E testing
+- [x] CI pipeline: lint, type-check, test-phoenix, test-rails, test-ui, storybook, e2e, release
 
 ### v0.0.1 -- Project Initialization (2026-04-04)
 - [x] Repository created
@@ -40,32 +61,37 @@ Tracking what has been built, what works, and what is next for the white-label l
 
 | Feature | Status | Notes |
 |---------|--------|-------|
-| Repository structure | Initialized | Git repo with OpenSpec and image assets |
-| OpenSpec tooling | Initialized | Proposal workflow configured for Claude |
-| Image asset catalogue | Initialized | 5 paintings across 8 files ready for seed data |
-| Phoenix real-time service | Not started | Elixir/Phoenix for live bidding engine |
-| Rails admin/CRUD | Not started | Rails 8 for admin dashboard, payments, catalog |
-| React PWA frontend | Not started | Vite + React for bidder-facing UI |
-| PostgreSQL schema | Not started | Shared database for both services |
-| Authentication (magic link) | Not started | Passwordless auth flow |
-| Stripe Connect payments | Not started | Artist payouts and platform fees |
-| Railway deployment | Not started | Production hosting target |
-| Docker Compose (local dev) | Not started | Local multi-service orchestration |
-| E2E test suite | Not started | Playwright for cross-service integration |
-| Component tests | Not started | Cypress component testing |
-| Storybook | Not started | Component library and visual documentation |
+| Repository structure | Done | Monorepo with services/, packages/, e2e/ |
+| Phoenix real-time service | Done | GenServer-per-auction, anti-snipe, crash recovery |
+| Rails admin/CRUD | Done | Artists, artworks, images, colors, payments, dashboard APIs |
+| React PWA frontend | Done | Vite + React 19, installable PWA, service worker, view transitions |
+| PostgreSQL schema | Done | Shared DB with 6+ tables, foreign keys, indexes |
+| Authentication (magic link) | Done | Passwordless auth with signed cookies, shared HMAC secret |
+| Stripe Connect payments | Done | Express accounts, escrow, auto-release, webhooks |
+| Docker Compose (local dev) | Done | 5 services: Phoenix, Rails, React, Postgres, Redis |
+| Redis pub/sub | Done | Auction lifecycle events flow Phoenix → Redis → Rails |
+| Health checks | Done | Phoenix /api/health (DB + Redis), Rails /up (DB) |
+| E2E test suite | Done | Playwright with smoke, buyer, artist, auction, PWA, nav, theme tests |
+| Component tests | Done | Cypress component testing for all major components |
+| Storybook | Done | Component library with stories for all components |
+| Color extraction | Done | K-means++ clustering, 32-color CIELAB palettes |
+| White-label theming | Done | Token-only CSS, inverted theme proves the swap |
+| View Transitions | Done | Progressive enhancement, CSS animations on route change |
+| Offline support | Done | Service worker with offline fallback page |
+| Seed data | Done | 3 artists, 5 artworks, color palettes, sample users |
 
 ---
 
 ## Known Limitations
 
-1. **Nothing is built yet** -- This is v0.0.1. All services, infrastructure, and UI exist only as architecture decisions and proposal artifacts. No runnable code has been written.
-2. **No database schema** -- Data models for auctions, lots, bids, users, and payments have not been defined.
-3. **No CI/CD pipeline** -- No GitHub Actions, no automated testing, no deployment automation.
-4. **No auth system** -- Magic link authentication is planned but not implemented.
-5. **No payment integration** -- Stripe Connect is the target but no keys, webhooks, or payout logic exist.
-6. **No real-time infrastructure** -- Phoenix Channels for live bidding have not been scaffolded.
-7. **No multi-tenant support** -- White-label configuration (branding, domains, theming) is designed but not built.
+1. **No production deployment** -- Railway deployment not yet configured
+2. **No multi-tenant support** -- Single deployment per collective (by design for v1)
+3. **No live video integration** -- Phase 8 of roadmap
+4. **No AI-powered pricing** -- Future enhancement
+5. **No internationalization** -- English only for v1
+6. **Redis pub/sub is fire-and-forget** -- Events lost if Rails is down; reconciliation job needed
+7. **No CORS configuration** -- rack-cors commented out in Rails; needs enabling for cross-origin requests
+8. **Color extraction requires ImageMagick** -- MiniMagick dependency needs ImageMagick installed
 
 ---
 
@@ -79,9 +105,9 @@ Decisions locked during v0.0.1 brainstorming phase.
 | Admin / CRUD / Payments | Ruby on Rails 8 | Rapid development for catalog management, admin dashboards, Stripe integration |
 | Frontend | React (Vite) PWA | Fast build tooling, offline-capable progressive web app for bidders |
 | Database | Shared PostgreSQL | Single source of truth across both backend services |
-| Authentication | Magic link | Passwordless flow reduces friction for auction participants |
+| Authentication | Magic link + HMAC | Passwordless flow, shared session cookies between services |
 | Payments | Stripe Connect | Multi-party payouts to artist collectives with platform fee support |
-| Deployment | Railway | Managed infrastructure with native Docker support |
+| Cross-service events | Redis pub/sub | JSON events on auction:events channel, inspectable in Redis CLI |
 | Local development | Docker Compose | Multi-service orchestration matching production topology |
 | E2E testing | Playwright | Cross-browser, cross-service integration testing |
 | Component testing | Cypress | Isolated component testing for React UI |
@@ -93,9 +119,14 @@ Decisions locked during v0.0.1 brainstorming phase.
 
 | Suite | Tests | Area |
 |-------|-------|------|
-| Phoenix (bidding engine) | 0 | Not started |
-| Rails (admin/payments) | 0 | Not started |
-| React (components) | 0 | Not started |
-| Playwright (E2E) | 0 | Not started |
-| Cypress (component) | 0 | Not started |
-| **Total** | **0** | |
+| Phoenix ExUnit (state machine) | 19 | State transitions, edge cases |
+| Phoenix ExUnit (server) | 3+ | GenServer lifecycle, state rehydration |
+| Phoenix ExUnit (channel) | 3+ | Join, bid, state sync |
+| Phoenix ExUnit (auth) | 3+ | Cookie verification, expiry, signature |
+| Phoenix ExUnit (health) | 1+ | Health endpoint JSON |
+| Rails RSpec (services) | 6 | Checkout, escrow, color extraction, session, magic link, k-means |
+| Rails RSpec (models) | 4 | Artwork, ArtworkColor, ArtworkImage, Payment |
+| Rails RSpec (requests) | 6 | Artists, artworks, images, dashboard, webhooks, auth |
+| Cypress (components) | 5 | ArtworkCard, ColorPalette, GalleryGrid, ErrorBoundary, ThemeSwitching |
+| Playwright (E2E) | 9 | Smoke, buyer flow, artist flow, auction lifecycle, PWA, navigation, theme, error boundary, payment stubs |
+| **Total** | **59+** | |

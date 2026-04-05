@@ -48,3 +48,17 @@
 .slide-in {
   animation: slideInFromTop var(--duration-base) var(--ease-out);
 }
+
+/* View Transitions API */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+::view-transition-old(root) {
+  animation: fadeOut var(--animation-duration-base, 150ms) var(--animation-easing, ease-out);
+}
+
+::view-transition-new(root) {
+  animation: fadeIn var(--animation-duration-base, 150ms) var(--animation-easing, ease-out);
+}

@@ -130,6 +130,7 @@ defmodule Auction.Engine.State do
   def to_public(%__MODULE__{} = state) do
     %{
       auction_id: state.auction_id,
+      artist_id: state.artist_id,
       mode: state.mode,
       status: state.status,
       current_price_cents: state.current_price_cents,

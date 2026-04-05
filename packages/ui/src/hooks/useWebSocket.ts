@@ -4,6 +4,7 @@ interface UseWebSocketOptions {
   url: string;
   topic: string;
   onMessage?: (event: string, payload: Record<string, unknown>) => void;
+  onJoinReply?: (response: Record<string, unknown>) => void;
   token?: string;
 }
 
@@ -14,7 +15,7 @@ interface UseWebSocketOptions {
  * and dispatches incoming messages via the onMessage callback.
  * Implements the Phoenix channel wire protocol (phx_join, heartbeat, etc.).
  */
-export function useWebSocket({ url, topic, onMessage, token }: UseWebSocketOptions) {
+export function useWebSocket({ url, topic, onMessage, onJoinReply, token }: UseWebSocketOptions) {
   const [connected, setConnected] = useState(false);
   const socketRef = useRef<WebSocket | null>(null);
   const joinRef = useRef(0);
@@ -62,9 +63,23 @@ export function useWebSocket({ url, topic, onMessage, token }: UseWebSocketOptio
           topic: string;
           event: string;
           payload: Record<string, unknown>;
+          ref: string | null;
         };
-        if (msg.topic === topic && onMessage) {
-          onMessage(msg.event, msg.payload);
+
+        if (msg.topic === topic) {
+          // Phoenix wraps join replies as phx_reply with {status, response}.
+          // Extract the response and forward it via onJoinReply so consumers
+          // can hydrate initial state (e.g. recent_bids) from the channel.
+          if (msg.event === 'phx_reply' && msg.payload?.status === 'ok' && onJoinReply) {
+            const response = msg.payload.response as Record<string, unknown> | undefined;
+            if (response) {
+              onJoinReply(response);
+            }
+          }
+
+          if (onMessage) {
+            onMessage(msg.event, msg.payload);
+          }
         }
       } catch {
         // Ignore malformed messages
