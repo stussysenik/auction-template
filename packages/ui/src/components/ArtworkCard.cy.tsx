@@ -31,7 +31,7 @@ describe('ArtworkCard', () => {
 
   it('shows the correct status badge', () => {
     cy.mount(<ArtworkCard artwork={mockArtwork} />);
-    cy.contains('Live').should('be.visible');
+    cy.contains('"LIVE"').should('be.visible');
   });
 
   it('renders skeleton state when skeleton prop is true', () => {

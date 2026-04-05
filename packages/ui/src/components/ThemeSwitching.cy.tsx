@@ -1,7 +1,6 @@
 import { GalleryGrid } from './GalleryGrid';
 import type { ArtworkSummary } from './ArtworkCard';
 import '../tokens/base.css';
-import '../tokens/theme-inverted.css';
 
 const mockArtworks: ArtworkSummary[] = [
   {
@@ -33,23 +32,23 @@ describe('Theme Switching', () => {
     });
   });
 
-  it('switches to inverted theme', () => {
+  it('switches to dark theme', () => {
     cy.mount(<GalleryGrid artworks={mockArtworks} />);
     cy.document().then((doc) => {
-      doc.documentElement.dataset.theme = 'inverted';
+      doc.documentElement.dataset.theme = 'dark';
     });
     cy.document().then((doc) => {
       const bg = getComputedStyle(doc.documentElement).getPropertyValue('--color-bg').trim();
-      expect(bg).to.equal('#000000');
+      expect(bg).to.equal('#0a0a0a');
       const text = getComputedStyle(doc.documentElement).getPropertyValue('--color-text').trim();
-      expect(text).to.equal('#ffffff');
+      expect(text).to.equal('#f0f0f0');
     });
   });
 
   it('reverts when theme is cleared', () => {
     cy.mount(<GalleryGrid artworks={mockArtworks} />);
     cy.document().then((doc) => {
-      doc.documentElement.dataset.theme = 'inverted';
+      doc.documentElement.dataset.theme = 'dark';
     });
     cy.document().then((doc) => {
       delete doc.documentElement.dataset.theme;
