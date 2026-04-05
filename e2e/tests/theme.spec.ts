@@ -9,24 +9,24 @@ test.describe('White-Label Theming', () => {
     expect(bgColor).toBeTruthy();
   });
 
-  test('inverted theme switches colors', async ({ page }) => {
+  test('dark theme switches colors', async ({ page }) => {
     await page.goto('/');
 
-    // Apply inverted theme
+    // Apply dark theme
     await page.evaluate(() => {
-      document.documentElement.dataset.theme = 'inverted';
+      document.documentElement.dataset.theme = 'dark';
     });
 
     const bgColor = await page.evaluate(() => {
       return getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim();
     });
-    // Inverted theme should have a dark background
-    expect(bgColor).toBe('#000000');
+    // Dark theme should have a dark background
+    expect(bgColor).toBe('#0A0A0A');
 
     const textColor = await page.evaluate(() => {
       return getComputedStyle(document.documentElement).getPropertyValue('--color-text').trim();
     });
-    expect(textColor).toBe('#ffffff');
+    expect(textColor).toBe('#F0F0F0');
   });
 
   test('clearing theme reverts to default', async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('White-Label Theming', () => {
 
     // Apply and then clear theme
     await page.evaluate(() => {
-      document.documentElement.dataset.theme = 'inverted';
+      document.documentElement.dataset.theme = 'dark';
     });
     await page.evaluate(() => {
       delete document.documentElement.dataset.theme;

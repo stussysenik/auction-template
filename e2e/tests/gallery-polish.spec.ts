@@ -5,11 +5,11 @@ import { GalleryPage } from '../pages/GalleryPage';
  * Gallery Polish E2E Tests
  *
  * Covers the gallery grid layout and artwork card status badges:
- *   1. Gallery renders with cards centred — artwork cards are visible and the
- *      grid container uses `justify-content: center`
+ *   1. Gallery renders with cards — artwork cards are visible and the grid
+ *      container uses CSS Grid (`display: grid` / `grid-template-columns`)
  *   2. Mobile viewport (375px) — single-column layout, no horizontal scroll
- *   3. Status badges — "Live" badge has italic text + a dot indicator;
- *      "Sold" renders a full-image overlay
+ *   3. Status badges — "LIVE" badge (Abloh quotation-mark style) has a dot
+ *      indicator; "Sold" renders a full-image overlay
  *
  * API strategy: `GET /api/artworks` is intercepted with `page.route()` so
  * the tests run without a live backend. The mock data is tailored per test to
@@ -100,7 +100,7 @@ async function mockArtworkList(
 // ── Test suite ────────────────────────────────────────────────────────────────
 
 test.describe('Gallery Polish', () => {
-  // ── 1. Cards are visible and container is centred ─────────────────────────
+  // ── 1. Cards are visible and container uses CSS Grid ──────────────────────
 
   test.describe('Grid layout', () => {
     test('gallery renders artwork cards on the home page', async ({ page }) => {
@@ -116,7 +116,7 @@ test.describe('Gallery Polish', () => {
       expect(count).toBe(MOCK_ARTWORKS_BASIC.length);
     });
 
-    test('gallery grid container has justify-content: center', async ({ page }) => {
+    test('gallery grid container uses CSS Grid layout', async ({ page }) => {
       const gallery = new GalleryPage(page);
       await mockArtworkList(page, MOCK_ARTWORKS_BASIC);
       await gallery.goto();
@@ -124,20 +124,19 @@ test.describe('Gallery Polish', () => {
       // Wait for cards to render before querying layout
       await expect(gallery.artworkCards.first()).toBeVisible({ timeout: 5000 });
 
-      // The GalleryGrid root element wraps cards in a flex container with
-      // `justify-content: center` (see GalleryGrid.module.css .grid).
-      // We query the computed style of the first card's parent to confirm.
-      const justifyContent = await page.evaluate(() => {
+      // The GalleryGrid root element uses CSS Grid (`display: grid` with
+      // `grid-template-columns`, see GalleryGrid.module.css .grid).
+      // We query the computed display of the card's parent to confirm.
+      const display = await page.evaluate(() => {
         const card = document.querySelector('[data-testid="artwork-card"]');
         if (!card) return null;
-        // The card is wrapped in a <div> which is a direct child of .grid
-        const cardWrapper = card.parentElement;
-        const grid = cardWrapper?.parentElement;
+        // The card is a direct child of .grid
+        const grid = card.parentElement;
         if (!grid) return null;
-        return getComputedStyle(grid).justifyContent;
+        return getComputedStyle(grid).display;
       });
 
-      expect(justifyContent).toBe('center');
+      expect(display).toBe('grid');
     });
 
     test('artwork titles and artist names are visible on cards', async ({ page }) => {
@@ -182,8 +181,9 @@ test.describe('Gallery Polish', () => {
 
       await expect(gallery.artworkCards.first()).toBeVisible({ timeout: 5000 });
 
-      // Each card wrapper should be close to the viewport width on mobile.
-      // GalleryGrid.module.css sets `flex: 0 1 100%; max-width: 100%` at ≤639px.
+      // Each card should be close to the viewport width on mobile.
+      // GalleryGrid.module.css uses `grid-template-columns: 1fr` at ≤639px,
+      // so each card spans the full grid width.
       const cardWrapper = page.locator('[data-testid="artwork-card"]').first();
       const box = await cardWrapper.boundingBox();
       // Card should take up most of the 375px viewport (at least 300px)
@@ -194,7 +194,7 @@ test.describe('Gallery Polish', () => {
   // ── 3. Status badges ──────────────────────────────────────────────────────
 
   test.describe('Status badges', () => {
-    test('"Live" badge is visible with italic text and a dot indicator', async ({ page }) => {
+    test('"LIVE" badge is visible with quoted uppercase text and a dot indicator', async ({ page }) => {
       const gallery = new GalleryPage(page);
       await mockArtworkList(page, MOCK_ARTWORKS_MIXED);
       await gallery.goto();
@@ -210,16 +210,13 @@ test.describe('Gallery Polish', () => {
         .locator('[data-testid="status-badge"]');
 
       await expect(liveBadge).toBeVisible();
-      await expect(liveBadge).toContainText('Live');
-
-      // The badge must use italic text (font-style: italic in .badgeLive CSS)
-      const fontStyle = await liveBadge.evaluate((el) => getComputedStyle(el).fontStyle);
-      expect(fontStyle).toBe('italic');
+      // Lightning theme: badge renders "LIVE" with Abloh-style quotation marks
+      await expect(liveBadge).toContainText('"LIVE"');
 
       // The pulsing dot (.liveDot) is a sibling <span> inside the badge
       // It is present in the DOM even in reduced-motion environments.
       const dotCount = await liveBadge.locator('span').count();
-      // Two inner spans: one for the dot, one for the "Live" text
+      // Two inner spans: one for the dot, one for the "LIVE" text
       expect(dotCount).toBeGreaterThanOrEqual(1);
     });
 
@@ -244,7 +241,7 @@ test.describe('Gallery Polish', () => {
       expect(position).toBe('absolute');
     });
 
-    test('"Live" badge dot is present in the DOM', async ({ page }) => {
+    test('"LIVE" badge dot is present in the DOM', async ({ page }) => {
       const gallery = new GalleryPage(page);
       await mockArtworkList(page, MOCK_ARTWORKS_MIXED);
       await gallery.goto();
