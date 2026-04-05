@@ -39,7 +39,7 @@ export function ArtworkCard({ artwork, skeleton, onClick }: ArtworkCardProps) {
   }
 
   return (
-    <article className={styles.card} onClick={onClick} role="button" tabIndex={0}>
+    <article className={styles.card} onClick={onClick} role="button" tabIndex={0} data-testid="artwork-card">
       <div className={styles.imageContainer}>
         {!imageLoaded && <div className={`${styles.imagePlaceholder} skeleton`} />}
         <img
@@ -48,16 +48,30 @@ export function ArtworkCard({ artwork, skeleton, onClick }: ArtworkCardProps) {
           className={`${styles.image} ${imageLoaded ? styles.imageVisible : ''}`}
           loading="lazy"
           onLoad={() => setImageLoaded(true)}
+          data-testid="artwork-image"
         />
-        <span className={`${styles.badge} ${styles[`badge_${artwork.status}`]}`}>
-          {STATUS_LABELS[artwork.status] || artwork.status}
-        </span>
+        {artwork.status === 'active' && (
+          <span className={styles.badgeLive} data-testid="status-badge">
+            <span className={styles.liveDot} aria-hidden="true" />
+            <span>Live</span>
+          </span>
+        )}
+        {artwork.status === 'upcoming' && (
+          <span className={styles.badgeUpcoming} data-testid="status-badge">
+            {STATUS_LABELS.upcoming}
+          </span>
+        )}
+        {artwork.status === 'sold' && (
+          <span className={styles.soldOverlay} data-testid="status-badge" aria-label="Sold">
+            <span className={styles.soldText}>Sold</span>
+          </span>
+        )}
       </div>
       <div className={styles.info}>
-        <h3 className={styles.title}>{artwork.title}</h3>
-        <p className={styles.artist}>{artwork.artist_name}</p>
+        <h3 className={styles.title} data-testid="artwork-title">{artwork.title}</h3>
+        <p className={styles.artist} data-testid="artist-name">{artwork.artist_name}</p>
         {artwork.current_price != null && (
-          <p className={styles.price}>
+          <p className={styles.price} data-testid="current-price">
             ${artwork.current_price.toLocaleString()}
           </p>
         )}
