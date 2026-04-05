@@ -53,7 +53,7 @@ export function ArtworkCard({ artwork, skeleton, onClick }: ArtworkCardProps) {
         {artwork.status === 'active' && (
           <span className={styles.badgeLive} data-testid="status-badge">
             <span className={styles.liveDot} aria-hidden="true" />
-            <span>Live</span>
+            <span>{'"'}LIVE{'"'}</span>
           </span>
         )}
         {artwork.status === 'upcoming' && (
