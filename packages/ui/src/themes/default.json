@@ -1,0 +1,15 @@
+{
+  "name": "Default",
+  "description": "MOMA-clean black and white",
+  "tokens": {
+    "--color-bg": "#FFFFFF",
+    "--color-surface": "#FFFFFF",
+    "--color-text": "#000000",
+    "--color-text-secondary": "#666666",
+    "--color-border": "#E5E5E5",
+    "--color-accent": "#000000",
+    "--color-bid-highlight": "#000000",
+    "--color-error": "#DC2626",
+    "--color-success": "#16A34A"
+  }
+}

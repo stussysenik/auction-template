@@ -1,0 +1,15 @@
+{
+  "name": "Warm Gallery",
+  "description": "Earth tones inspired by natural gallery spaces",
+  "tokens": {
+    "--color-bg": "#FAF7F2",
+    "--color-surface": "#F5F0E8",
+    "--color-text": "#2C1810",
+    "--color-text-secondary": "#6B4C3B",
+    "--color-border": "#D4C5B5",
+    "--color-accent": "#8B4513",
+    "--color-bid-highlight": "#A0522D",
+    "--color-error": "#B91C1C",
+    "--color-success": "#15803D"
+  }
+}

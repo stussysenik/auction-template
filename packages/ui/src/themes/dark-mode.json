@@ -1,0 +1,15 @@
+{
+  "name": "Dark Mode",
+  "description": "Dark background with light text for low-light environments",
+  "tokens": {
+    "--color-bg": "#121212",
+    "--color-surface": "#1E1E1E",
+    "--color-text": "#E0E0E0",
+    "--color-text-secondary": "#9E9E9E",
+    "--color-border": "#333333",
+    "--color-accent": "#BB86FC",
+    "--color-bid-highlight": "#BB86FC",
+    "--color-error": "#CF6679",
+    "--color-success": "#03DAC6"
+  }
+}
