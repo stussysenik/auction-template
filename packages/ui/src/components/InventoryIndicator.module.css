@@ -1,7 +1,9 @@
 .indicator {
   display: inline-block;
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
   color: var(--color-text-secondary);
 }
 
@@ -18,9 +20,10 @@
 
 .soldOut {
   display: inline-block;
-  font-size: var(--text-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-bold);
   color: var(--color-error);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-heading);
+  letter-spacing: var(--letter-spacing-label);
 }
