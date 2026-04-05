@@ -33,7 +33,7 @@ defmodule AuctionWeb.AuctionChannel do
   """
   use AuctionWeb, :channel
 
-  alias Auction.Engine.{Server, Supervisor, RateLimiter}
+  alias Auction.Engine.{Server, Supervisor, RateLimiter, DropQueue}
 
   @impl true
   def join("auction:" <> auction_id_str, _params, socket) do
@@ -52,17 +52,74 @@ defmodule AuctionWeb.AuctionChannel do
         # recent bids from the full state via a dedicated helper.
         recent_bids = fetch_recent_bids(auction_id)
 
-        {:ok, %{state: state, recent_bids: recent_bids},
-         assign(socket, :auction_id, auction_id)}
+        reply = %{state: state, recent_bids: recent_bids}
+
+        # For scheduled live_drop auctions, include queue metadata so the
+        # client can display queue position and size immediately on join.
+        reply =
+          if state.mode == "live_drop" and state.status == "scheduled" do
+            ensure_drop_queue_started(auction_id)
+            user_id = socket.assigns.user_id
+
+            queue_position =
+              case DropQueue.get_position(auction_id, user_id) do
+                {:ok, pos} -> pos
+                :not_in_queue -> nil
+              end
+
+            queue_size = DropQueue.get_size(auction_id)
+
+            Map.merge(reply, %{queue_position: queue_position, queue_size: queue_size})
+          else
+            reply
+          end
+
+        {:ok, reply, assign(socket, :auction_id, auction_id)}
 
       {:error, reason} ->
         {:error, %{reason: to_string(reason)}}
     end
   end
 
-  # ── Inbound: new_bid ────────────────────────────────────────────────
+  # ── Inbound: queue:join (live_drop pre-drop queue) ──────────────────
+  #
+  # Clients call this before the drop goes live to secure a position in the
+  # FIFO queue. Validated conditions:
+  #   - mode must be "live_drop" (queue concept only applies to drops)
+  #   - status must be "scheduled" (once live, clients claim directly)
 
   @impl true
+  def handle_in("queue:join", _params, socket) do
+    auction_id = socket.assigns.auction_id
+    user_id = socket.assigns.user_id
+
+    case Server.get_state(auction_id) do
+      {:ok, %{mode: "live_drop", status: "scheduled"}} ->
+        ensure_drop_queue_started(auction_id)
+
+        case DropQueue.join(auction_id, user_id) do
+          {:ok, position, queue_size} ->
+            # Notify all subscribers of the updated queue depth
+            broadcast!(socket, "queue:updated", %{queue_size: queue_size})
+            {:reply, {:ok, %{position: position, queue_size: queue_size}}, socket}
+
+          {:error, :frozen} ->
+            {:reply, {:error, %{reason: "Drop is already live. Claim directly."}}, socket}
+        end
+
+      {:ok, %{mode: "live_drop"}} ->
+        {:reply, {:error, %{reason: "Drop is already live. Claim directly."}}, socket}
+
+      {:ok, _state} ->
+        {:reply, {:error, %{reason: "Queue is only available for live drop auctions"}}, socket}
+
+      {:error, reason} ->
+        {:reply, {:error, %{reason: format_error(reason)}}, socket}
+    end
+  end
+
+  # ── Inbound: new_bid ────────────────────────────────────────────────
+
   def handle_in("new_bid", %{"amount" => amount}, socket) do
     user_id = socket.assigns.user_id
     auction_id = socket.assigns.auction_id
@@ -204,6 +261,14 @@ defmodule AuctionWeb.AuctionChannel do
 
   defp ensure_started(auction_id) do
     case Supervisor.start_auction(auction_id) do
+      {:ok, _pid} -> :ok
+      {:error, {:already_started, _pid}} -> :ok
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp ensure_drop_queue_started(auction_id) do
+    case DynamicSupervisor.start_child(Auction.Engine.Supervisor, {DropQueue, auction_id}) do
       {:ok, _pid} -> :ok
       {:error, {:already_started, _pid}} -> :ok
       {:error, reason} -> {:error, reason}

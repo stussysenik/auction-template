@@ -22,7 +22,7 @@ defmodule Auction.Engine.Server do
 
   require Logger
 
-  alias Auction.Engine.{State, StateMachine}
+  alias Auction.Engine.{State, StateMachine, DropQueue}
   alias Auction.Schemas
   alias Auction.Repo
 
@@ -102,6 +102,24 @@ defmodule Auction.Engine.Server do
     {:reply, {:ok, State.to_public(state)}, state}
   end
 
+  # ── handle_call: get_recent_bids ───────────────────────────────────
+  # Returns the last N bids as lightweight maps for channel join hydration.
+
+  def handle_call({:get_recent_bids, count}, _from, state) do
+    recent =
+      state.bids
+      |> Enum.take(count)
+      |> Enum.map(fn bid ->
+        %{
+          user_id: bid.user_id,
+          amount_cents: bid.amount_cents,
+          timestamp: bid.timestamp
+        }
+      end)
+
+    {:reply, recent, state}
+  end
+
   # ── handle_call: place_bid (4.3, 4.5, 4.8) ─────────────────────────
 
   def handle_call({:place_bid, user_id, amount_cents}, _from, state) do
@@ -142,6 +160,13 @@ defmodule Auction.Engine.Server do
         user_id: user_id,
         amount_cents: amount_cents
       })
+
+      # Publish to Redis for cross-service consumers
+      Auction.Engine.EventPublisher.publish_bid_confirmed(
+        new_state.auction_id,
+        user_id,
+        amount_cents
+      )
 
       {:reply, {:ok, %{amount_cents: amount_cents, user_id: user_id}}, new_state}
     else
@@ -310,6 +335,34 @@ defmodule Auction.Engine.Server do
       from: state.status,
       to: new_status
     })
+
+    # Publish to Redis for cross-service consumers
+    Auction.Engine.EventPublisher.publish_state_changed(
+      state.auction_id,
+      state.status,
+      new_status
+    )
+
+    # When auction closes with a winner, publish the ended event
+    if new_status == "closed" and state.highest_bidder_id do
+      Auction.Engine.EventPublisher.publish_auction_ended(
+        state.auction_id,
+        state.highest_bidder_id,
+        state.current_price_cents
+      )
+    end
+
+    # For live_drop: freeze the queue when transitioning scheduled → active
+    # so no new queue positions can be assigned once the drop is live.
+    # Also broadcast drop:live so clients know to switch from queuing to claiming.
+    if state.mode == "live_drop" and state.status == "scheduled" and new_status == "active" do
+      DropQueue.freeze(state.auction_id)
+
+      broadcast(state.auction_id, "drop:live", %{
+        auction_id: state.auction_id,
+        inventory_count: new_state.inventory_count
+      })
+    end
 
     new_state
   end
