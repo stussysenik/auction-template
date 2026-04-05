@@ -1,0 +1,180 @@
+/* ============================================================
+   AdminArtworks -- artwork moderation table with filters
+   ============================================================ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.heading {
+  font-family: var(--font-family);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--line-height-heading);
+}
+
+/* -- Filter bar -------------------------------------------------- */
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filterBtn {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  line-height: 1;
+}
+
+.filterBtn:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.filterBtnActive {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.filterBtnActive:hover {
+  opacity: 0.85;
+}
+
+/* -- Table ------------------------------------------------------- */
+
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+}
+
+.th {
+  text-align: left;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-heading);
+  font-size: var(--font-size-sm, 0.7rem);
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--border-width) solid var(--color-border);
+  white-space: nowrap;
+}
+
+.td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tdMono {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.row:hover {
+  background: var(--color-surface);
+}
+
+.rowSkeleton {
+  pointer-events: none;
+}
+
+/* -- Status badges ----------------------------------------------- */
+
+.badge {
+  display: inline-block;
+  font-size: var(--font-size-sm, 0.7rem);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-heading);
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  border: var(--border-width) solid transparent;
+}
+
+.badge_draft {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.badge_listed {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.badge_sold {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.badge_archived {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  opacity: 0.6;
+}
+
+/* -- Action buttons ---------------------------------------------- */
+
+.actionBtn {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.actionBtn:hover {
+  border-color: var(--color-text);
+}
+
+.actionBtnDanger {
+  color: var(--color-error, #c0392b);
+  border-color: var(--color-error, #c0392b);
+}
+
+.actionBtnDanger:hover {
+  opacity: 0.8;
+}
+
+/* -- States ------------------------------------------------------ */
+
+.emptyState {
+  padding: var(--space-xl) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.errorState {
+  padding: var(--space-md) 0;
+  color: var(--color-error, #c0392b);
+  font-size: var(--text-sm);
+}
