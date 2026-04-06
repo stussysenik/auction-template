@@ -46,9 +46,10 @@ function fetchCurrentUser(): Promise<CurrentUser | null> {
       return cachedUser;
     })
     .catch(() => {
-      // 401 or network error — in dev mode fall back to a mock admin user
-      // so /admin and /dashboard routes work without a running Rails backend.
-      cachedUser = import.meta.env.DEV ? DEV_USER : null;
+      // 401 or network error — fall back to a mock admin user in dev mode
+      // or when ?demo=true is in the URL (for production demos without Rails).
+      const isDemo = import.meta.env.DEV || new URLSearchParams(window.location.search).has('demo');
+      cachedUser = isDemo ? DEV_USER : null;
       return cachedUser;
     });
 

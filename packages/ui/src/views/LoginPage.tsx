@@ -157,8 +157,8 @@ export function LoginPage() {
           </>
         )}
 
-        {/* DEV-only bypass so dashboard works without a Rails backend */}
-        {import.meta.env.DEV && (
+        {/* Bypass for dev mode or ?demo=true (production demos without Rails) */}
+        {(import.meta.env.DEV || new URLSearchParams(window.location.search).has('demo')) && (
           <div className={styles.devBypass}>
             <button
               type="button"
