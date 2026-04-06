@@ -1,0 +1,232 @@
+/* CheckoutFlow — auction payment form */
+
+.container {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 480px;
+}
+
+/* ── Price display ────────────────────────────────────────── */
+
+.priceSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.artworkTitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.priceAmount {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-black);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ── Test mode banner ────────────────────────────────────── */
+
+.testModeBanner {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: #EAB308;
+  border: var(--border-width) solid #EAB308;
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  text-align: center;
+}
+
+/* ── Stripe Elements wrapper ─────────────────────────────── */
+
+.stripeElementWrap {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  min-height: var(--touch-target-min);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.stripeElementWrap:focus-within {
+  border-color: var(--color-accent);
+}
+
+/* ── Card input (mock mode) ──────────────────────────────── */
+
+.cardInputArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.cardLabel {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+}
+
+.cardInput {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: transparent;
+  min-height: var(--touch-target-min);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.cardInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.cardRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+/* ── Submit button ────────────────────────────────────────── */
+
+.submitBtn {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-accent-text);
+  background: var(--color-accent);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  min-height: var(--touch-target-min);
+}
+
+.submitBtn:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── States ───────────────────────────────────────────────── */
+
+.processingOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.processingText {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+}
+
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+  text-align: center;
+}
+
+.successIcon {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+
+.successTitle {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.successSubtext {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+}
+
+.errorMessage {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-error, #DC2626);
+  margin: 0;
+}
+
+.retryBtn {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  min-height: var(--touch-target-min);
+  align-self: flex-start;
+}
+
+.retryBtn:hover {
+  border-color: var(--color-text);
+}

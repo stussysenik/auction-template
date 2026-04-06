@@ -1,4 +1,4 @@
-/* Lightning Input — flat industrial */
+/* Glyph Input */
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -20,6 +20,7 @@
   color: var(--color-text);
   background: var(--color-bg);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-md);
   min-height: var(--touch-target-min);
   transition: border-color var(--duration-fast) var(--ease-out);

@@ -17,6 +17,7 @@ export const api = {
     request('/auth/login', { method: 'POST', body: JSON.stringify({ email }) }),
   verify: (token: string) => request(`/auth/verify?token=${token}`),
   me: () => request('/auth/me'),
+  logout: () => request('/auth/logout', { method: 'DELETE' }),
 
   // Artworks
   artworks: {
@@ -43,6 +44,25 @@ export const api = {
 
   // Colors
   colors: (artworkId: number) => request(`/api/artworks/${artworkId}/colors`),
+
+  // Stripe / Payments
+  stripe: {
+    /** Start Stripe Connect onboarding — returns { url: string } for redirect */
+    onboard: () =>
+      request<{ url: string }>('/api/stripe/onboard', { method: 'POST' }),
+    /** Check return from Stripe onboarding */
+    onboardComplete: () => request<{ status: string }>('/api/stripe/onboard/complete'),
+  },
+
+  payments: {
+    /** Fetch payment history for the current artist */
+    list: () => request<unknown[]>('/api/payments'),
+    /** Create a PaymentIntent for a given auction */
+    createIntent: (auctionId: number) =>
+      request<{ client_secret: string }>(`/api/auctions/${auctionId}/payment_intent`, {
+        method: 'POST',
+      }),
+  },
 
   // Phoenix WebSocket
   wsUrl: PHOENIX_WS,

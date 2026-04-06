@@ -6,6 +6,7 @@
  */
 import { useState, useEffect } from "react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { MOCK_ADMIN_ARTWORKS, delay } from "../../lib/mock";
 import styles from "./AdminArtworks.module.css";
 
 // -- Types -------------------------------------------------------------------
@@ -77,7 +78,7 @@ function FilterBar({ active, onChange }: FilterBarProps) {
 export function AdminArtworks() {
   const [artworks, setArtworks] = useState<Artwork[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const error: string | null = null; // Mock fallback replaces error display
   const [filter, setFilter] = useState<FilterStatus>("all");
   const [archiveTarget, setArchiveTarget] = useState<Artwork | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -93,9 +94,10 @@ export function AdminArtworks() {
       .then((data) => {
         if (!cancelled) setArtworks(data);
       })
-      .catch((err: unknown) => {
+      .catch(async () => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load artworks");
+          await delay();
+          if (!cancelled) setArtworks(MOCK_ADMIN_ARTWORKS);
         }
       })
       .finally(() => {

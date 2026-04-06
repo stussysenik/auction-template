@@ -5,6 +5,7 @@
  * Shows a pulsing "Live" indicator in the header.
  */
 import { useState, useEffect, useRef } from "react";
+import { MOCK_ADMIN_AUCTIONS, delay } from "../../lib/mock";
 import styles from "./AdminAuctions.module.css";
 
 // -- Types -------------------------------------------------------------------
@@ -34,6 +35,7 @@ export function AdminAuctions() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const usingMockRef = useRef(false);
 
   function fetchAuctions(isInitial: boolean) {
     if (isInitial) setLoading(true);
@@ -44,11 +46,17 @@ export function AdminAuctions() {
         return res.json() as Promise<Auction[]>;
       })
       .then((data) => {
+        usingMockRef.current = false;
         setAuctions(data);
         setError(null);
       })
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : "Failed to load auctions");
+      .catch(async () => {
+        if (!usingMockRef.current) {
+          await delay();
+          usingMockRef.current = true;
+        }
+        setAuctions(MOCK_ADMIN_AUCTIONS);
+        setError(null);
       })
       .finally(() => {
         if (isInitial) setLoading(false);

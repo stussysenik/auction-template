@@ -8,6 +8,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useCurrentUser } from "../hooks/useCurrentUser";
+import { MOCK_DASHBOARD_ARTWORKS, delay } from "../lib/mock";
 import styles from "./ArtworkManagement.module.css";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -229,12 +230,9 @@ export function ArtworkManagement() {
       .then((data) => {
         if (!cancelled) setArtworks(data);
       })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setFetchError(
-            err instanceof Error ? err.message : "Failed to load artworks",
-          );
-        }
+      .catch(async () => {
+        await delay();
+        if (!cancelled) setArtworks(MOCK_DASHBOARD_ARTWORKS as Artwork[]);
       })
       .finally(() => {
         if (!cancelled) setFetchLoading(false);

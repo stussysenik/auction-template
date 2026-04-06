@@ -1,0 +1,301 @@
+/* Two-panel auction layout — Glyph tokens */
+
+.page {
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+.imagePanel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  border-right: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.controlsPanel {
+  overflow-y: auto;
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+  transition: opacity var(--duration-image-reveal) ease-out;
+}
+
+.imageVisible {
+  opacity: 1;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-skeleton);
+}
+
+/* ── Artwork info ── */
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.artistLink {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.artistLink:hover {
+  color: var(--color-accent);
+}
+
+.description {
+  font-size: var(--text-base);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+  max-width: var(--prose-max-width);
+  margin: 0;
+}
+
+.metadata {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.metadata dt {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+}
+
+.metadata dd {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ── Status badge ── */
+
+.statusBadge {
+  display: inline-block;
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.statusBadge[data-status="active"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.statusBadge[data-status="sold"] {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* ── Dividers ── */
+
+.divider {
+  border: none;
+  border-top: var(--border-width) solid var(--color-border);
+  margin: 0;
+}
+
+/* ── Room wrapper ── */
+
+.roomSection {
+  border-top: var(--border-width) solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+/* ── Connection status ── */
+
+.connectionStatus {
+  position: fixed;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+}
+
+/* ── Breadcrumb ── */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-md) 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-secondary);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.separator {
+  color: var(--color-border);
+}
+
+/* ── Skeleton loading ── */
+
+.skeletonImage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-skeleton);
+}
+
+.skeletonTitle {
+  height: 2rem;
+  width: 60%;
+  background: var(--color-skeleton);
+}
+
+.skeletonMeta {
+  height: 1rem;
+  width: 40%;
+  background: var(--color-skeleton);
+}
+
+.skeletonRoom {
+  height: 200px;
+  background: var(--color-skeleton);
+  opacity: 0.4;
+}
+
+/* ── Error state ── */
+
+.errorContainer {
+  padding: var(--space-2xl) var(--space-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+/* ── Checkout overlay ── */
+
+.checkoutOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: var(--space-md);
+}
+
+.checkoutPanel {
+  position: relative;
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.24));
+}
+
+.checkoutClose {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  background: transparent;
+  border: none;
+  font-size: var(--text-xl);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  line-height: 1;
+  padding: var(--space-xs);
+}
+
+.checkoutClose:hover {
+  color: var(--color-text);
+}
+
+/* ── Complete purchase banner (auction winner) ── */
+
+.completePurchaseBanner {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-md);
+  z-index: 150;
+  max-width: 600px;
+  width: calc(100% - var(--space-lg) * 2);
+}
+
+.completePurchaseText {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text);
+  margin: 0;
+  flex: 1;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imagePanel {
+    position: static;
+    height: auto;
+    max-height: 50vh;
+    border-right: none;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+}

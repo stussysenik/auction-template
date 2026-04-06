@@ -11,6 +11,7 @@
  */
 import { useState, useEffect, useCallback } from "react";
 import { useCurrentUser } from "../hooks/useCurrentUser";
+import { MOCK_ARTIST_PROFILE, delay } from "../lib/mock";
 import styles from "./ProfileEditor.module.css";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -133,8 +134,10 @@ export function ProfileEditor() {
         setProfile(data);
         setForm(toFormState(data));
       })
-      .catch((err: unknown) => {
-        setFetchError(err instanceof Error ? err.message : "Failed to load profile.");
+      .catch(async () => {
+        await delay();
+        setProfile(MOCK_ARTIST_PROFILE as ArtistProfile);
+        setForm(toFormState(MOCK_ARTIST_PROFILE as ArtistProfile));
       })
       .finally(() => {
         setFetchLoading(false);

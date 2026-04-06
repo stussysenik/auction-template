@@ -1,0 +1,19 @@
+{
+  "$schema": "./site.schema.json",
+  "platform": {
+    "name": "Auction Template",
+    "logo_text": "AUCTION",
+    "tagline": "White-label auction platform"
+  },
+  "theme": {
+    "accent_color": null
+  },
+  "features": {
+    "auction_modes": ["timed", "live_drop", "open_bidding", "fixed_price"],
+    "payments_enabled": true,
+    "puzzle_game": false
+  },
+  "cdn": {
+    "base_url": null
+  }
+}

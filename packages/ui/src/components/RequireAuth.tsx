@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useCurrentUser } from '../hooks/useCurrentUser';
 
 interface RequireAuthProps {
@@ -9,16 +9,18 @@ interface RequireAuthProps {
  * Guards a route behind authentication.
  *
  * - Loading: renders nothing while the session check is in flight
- * - Not authenticated (user is null): redirects to `/`
+ * - Not authenticated (user is null): redirects to `/login` with the
+ *   current location in state so LoginPage can redirect back after login
  * - Authenticated but no artist profile: shows a prompt to create one
  * - Authenticated artist: renders children
  */
 export function RequireAuth({ children }: RequireAuthProps) {
   const { user, loading } = useCurrentUser();
+  const location = useLocation();
 
   if (loading) return null;
 
-  if (!user) return <Navigate to="/" replace />;
+  if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
 
   if (!user.artist) {
     return (

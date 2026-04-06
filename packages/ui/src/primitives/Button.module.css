@@ -1,4 +1,4 @@
-/* Lightning Button — flat, industrial */
+/* Glyph Button */
 .button {
   font-family: var(--font-family-mono);
   font-size: var(--text-xs);
@@ -8,6 +8,7 @@
   padding: var(--space-sm) var(--space-lg);
   min-height: var(--touch-target-min);
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   display: inline-flex;
   align-items: center;

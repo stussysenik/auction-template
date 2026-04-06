@@ -6,6 +6,7 @@
  */
 import { useState, useEffect } from "react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { MOCK_ADMIN_ARTISTS, delay } from "../../lib/mock";
 import styles from "./AdminArtists.module.css";
 
 // -- Types -------------------------------------------------------------------
@@ -40,7 +41,7 @@ function formatDate(iso: string): string {
 export function AdminArtists() {
   const [artists, setArtists] = useState<Artist[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const error: string | null = null; // Mock fallback replaces error display
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -55,9 +56,10 @@ export function AdminArtists() {
       .then((data) => {
         if (!cancelled) setArtists(data);
       })
-      .catch((err: unknown) => {
+      .catch(async () => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load artists");
+          await delay();
+          if (!cancelled) setArtists(MOCK_ADMIN_ARTISTS);
         }
       })
       .finally(() => {

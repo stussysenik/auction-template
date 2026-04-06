@@ -1,4 +1,4 @@
-/* AdminArtists — flat industrial artist management table */
+/* AdminArtists — Glyph artist management table */
 
 .page {
   display: flex;
@@ -21,6 +21,8 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .tableWrap::-webkit-scrollbar { display: none; }
@@ -70,6 +72,7 @@
   letter-spacing: var(--letter-spacing-label);
   padding: 2px var(--space-sm);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
   display: inline-block;
   white-space: nowrap;
 }
@@ -95,6 +98,7 @@
   color: var(--color-text);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);

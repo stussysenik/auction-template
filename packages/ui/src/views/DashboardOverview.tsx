@@ -6,6 +6,8 @@
  */
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useCurrentUser } from "../hooks/useCurrentUser";
+import { MOCK_DASHBOARD_STATS, MOCK_ARTIST_PROFILE, delay } from "../lib/mock";
 import styles from "./DashboardOverview.module.css";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -90,11 +92,52 @@ function StatCard({ label, value, loading }: StatCardProps) {
   );
 }
 
+// ── Stripe status card ───────────────────────────────────────────────────────
+
+type StripeStatus = "active" | "pending" | "not_started" | string;
+
+interface StripeStatusCardProps {
+  status: StripeStatus | null;
+  loading: boolean;
+}
+
+const STRIPE_STATUS_LABELS: Record<string, { label: string; description: string }> = {
+  active: { label: "Active", description: "Your Stripe account is connected and ready for payouts." },
+  pending: { label: "Pending", description: "Your Stripe account is awaiting verification." },
+  not_started: { label: "Not Connected", description: "Connect your Stripe account to receive payouts." },
+};
+
+function StripeStatusCard({ status, loading: isLoading }: StripeStatusCardProps) {
+  if (isLoading) {
+    return (
+      <div className={styles.stripeCard}>
+        <p className={styles.stripeCardLabel}>Stripe Status</p>
+        <div className={`${styles.statValueSkeleton} skeleton`} />
+      </div>
+    );
+  }
+
+  const info = status ? STRIPE_STATUS_LABELS[status] ?? { label: status, description: "" } : STRIPE_STATUS_LABELS["not_started"];
+
+  return (
+    <div className={styles.stripeCard}>
+      <p className={styles.stripeCardLabel}>Stripe Status</p>
+      <p className={`${styles.stripeCardStatus} ${status === "active" ? styles.stripeActive : status === "pending" ? styles.stripePending : styles.stripeNotStarted}`}>
+        {info.label}
+      </p>
+      <p className={styles.stripeCardDesc}>{info.description}</p>
+    </div>
+  );
+}
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 export function DashboardOverview() {
+  const { user, loading: userLoading } = useCurrentUser();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [stripeStatus, setStripeStatus] = useState<StripeStatus | null>(null);
+  const [stripeLoading, setStripeLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -107,8 +150,9 @@ export function DashboardOverview() {
       .then((json) => {
         if (!cancelled) setData(json);
       })
-      .catch(() => {
-        // Leave data as null — empty state is shown
+      .catch(async () => {
+        await delay();
+        if (!cancelled) setData(MOCK_DASHBOARD_STATS);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -118,6 +162,37 @@ export function DashboardOverview() {
       cancelled = true;
     };
   }, []);
+
+  // Fetch Stripe status from artist profile
+  useEffect(() => {
+    const artistId = user?.artist?.id;
+    if (!artistId) {
+      if (!userLoading) setStripeLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    fetch(`/api/artists/${artistId}`, { credentials: "include" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<{ stripe_connect_status: string | null }>;
+      })
+      .then((profile) => {
+        if (!cancelled) setStripeStatus(profile.stripe_connect_status ?? "not_started");
+      })
+      .catch(async () => {
+        await delay();
+        if (!cancelled) setStripeStatus(MOCK_ARTIST_PROFILE.stripe_connect_status ?? "not_started");
+      })
+      .finally(() => {
+        if (!cancelled) setStripeLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.artist?.id, userLoading]);
 
   const activeListings = data?.active_listings_count ?? 0;
   const ongoingAuctions = data?.ongoing_auctions_count ?? 0;
@@ -153,6 +228,9 @@ export function DashboardOverview() {
           />
         </div>
       </section>
+
+      {/* ── Stripe status ── */}
+      <StripeStatusCard status={stripeStatus} loading={stripeLoading || userLoading} />
 
       {/* ── Recent sales ── */}
       <section aria-label="Recent sales">

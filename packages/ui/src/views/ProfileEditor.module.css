@@ -1,4 +1,4 @@
-/* ProfileEditor — flat industrial profile form */
+/* ProfileEditor — Glyph profile form */
 
 .page {
   display: flex;
@@ -97,6 +97,7 @@
   color: var(--color-text);
   background: var(--color-bg);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-md);
   min-height: var(--touch-target-min);
   outline: none;
@@ -117,6 +118,7 @@
   color: var(--color-text);
   background: var(--color-bg);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-md);
   min-height: var(--touch-target-min);
   outline: none;
@@ -135,6 +137,7 @@
   color: var(--color-text);
   background: var(--color-bg);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-md);
   min-height: 120px;
   resize: vertical;
@@ -168,6 +171,7 @@
   font-size: var(--text-xs);
   color: var(--color-error, #c0392b);
   border: var(--border-width) solid var(--color-error, #c0392b);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-md);
 }
 
@@ -178,6 +182,7 @@
   letter-spacing: var(--letter-spacing-label);
   color: var(--color-accent);
   border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-md);
 }
 
@@ -199,6 +204,7 @@
   color: var(--color-bg);
   background: var(--color-text);
   border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius-sm);
   padding: var(--space-sm) var(--space-lg);
   cursor: pointer;
   transition: opacity var(--duration-fast) var(--ease-out);

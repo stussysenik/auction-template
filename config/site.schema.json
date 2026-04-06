@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "site-config",
+  "title": "Site Configuration",
+  "description": "White-label deployment configuration for the auction platform. Place a customized copy at public/config/site.json — the app reads it at boot and merges with defaults.",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "type": "object",
+      "description": "Branding and identity for this deployment.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full platform name shown in page titles and metadata.",
+          "default": "Auction Template"
+        },
+        "logo_text": {
+          "type": "string",
+          "description": "Short text rendered as the logo in the navigation bar.",
+          "default": "AUCTION"
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Subtitle shown in hero sections and metadata.",
+          "default": "White-label auction platform"
+        }
+      },
+      "additionalProperties": false
+    },
+    "theme": {
+      "type": "object",
+      "description": "Visual theme overrides.",
+      "properties": {
+        "accent_color": {
+          "type": ["string", "null"],
+          "description": "CSS color value applied to --color-accent. Null uses the theme default (#39FF14).",
+          "default": null,
+          "examples": ["#FF5722", "#2196F3", "hsl(262, 80%, 50%)"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "description": "Feature flags controlling which capabilities are available.",
+      "properties": {
+        "auction_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["timed", "live_drop", "open_bidding", "fixed_price"]
+          },
+          "description": "Enabled auction modes. Artists can only create auctions of these types.",
+          "default": ["timed", "live_drop", "open_bidding", "fixed_price"]
+        },
+        "payments_enabled": {
+          "type": "boolean",
+          "description": "When false, hides payment routes and the Payments nav link.",
+          "default": true
+        },
+        "puzzle_game": {
+          "type": "boolean",
+          "description": "When true, enables the puzzle game Easter egg.",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "cdn": {
+      "type": "object",
+      "description": "Content delivery configuration.",
+      "properties": {
+        "base_url": {
+          "type": ["string", "null"],
+          "description": "Base URL for CDN-hosted assets. Null serves from the same origin.",
+          "default": null,
+          "examples": ["https://cdn.example.com"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,21 +1,21 @@
 :root {
-  /* === Lightning — Silent Luxury + Reflex Green === */
+  /* === Glyph — iA Writer × Things × Heron Preston === */
   --color-bg: #FFFFFF;
   --color-surface: #F7F7F7;
-  --color-surface-elevated: #FFFFFF;
+  --color-surface-elevated: #EBEBEB;
   --color-text: #1A1A1A;
-  --color-text-secondary: #8C8C8C;
+  --color-text-secondary: #6B6B6B;
   --color-text-tertiary: #B3B3B3;
-  --color-border: #E8E8E8;
+  --color-border: #E0E0E0;
   --color-border-strong: #D0D0D0;
-  --color-accent: #00FF47;
-  --color-accent-hover: #00E03F;
-  --color-accent-subtle: rgba(0, 255, 71, 0.08);
+  --color-accent: #39FF14;
+  --color-accent-hover: #33E612;
+  --color-accent-subtle: rgba(57, 255, 20, 0.08);
   --color-accent-text: #1A1A1A;
-  --color-bid-highlight: #00FF47;
+  --color-bid-highlight: #39FF14;
   --color-error: #DC2626;
-  --color-success: #00FF47;
-  --color-live: #00FF47;
+  --color-success: #39FF14;
+  --color-live: #39FF14;
   --color-skeleton: #F0F0F0;
   --color-skeleton-shimmer: #E8E8E8;
   --color-overlay: rgba(0, 0, 0, 0.5);
@@ -51,7 +51,7 @@
   --space-unit: 0.5rem;
   --space-xs: 0.25rem;    /* 4px */
   --space-sm: 0.5rem;     /* 8px */
-  --space-md: 1rem;       /* 16px */
+  --space-md: 0.75rem;    /* 12px */
   --space-lg: 1.5rem;     /* 24px */
   --space-xl: 2rem;       /* 32px */
   --space-2xl: 3rem;      /* 48px */
@@ -61,7 +61,7 @@
   /* === Touch / Interactive === */
   --touch-target-min: 44px;
   --focus-ring: 0 0 0 2px var(--color-accent);
-  --color-focus-ring: rgba(0, 255, 71, 0.3);
+  --color-focus-ring: rgba(57, 255, 20, 0.3);
 
   /* === Breakpoints === */
   --bp-sm: 640px;
@@ -88,15 +88,17 @@
   --container-padding: var(--space-md);
   --grid-gap: 1px;
 
-  /* === Elevation — flat, no shadows === */
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
+  /* === Elevation — soft depth, Glyph system === */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 -4px 24px rgba(0,0,0,0.12);
 
-  /* === Border — FLAT, no radius (Abloh industrial) === */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
+  /* === Border — Glyph radius scale === */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
   --border-width: 1px;
 }
 
@@ -110,15 +112,15 @@
   --color-text-tertiary: #555555;
   --color-border: #2A2A2A;
   --color-border-strong: #404040;
-  --color-accent: #00FF47;
-  --color-accent-hover: #33FF6E;
-  --color-accent-subtle: rgba(0, 255, 71, 0.06);
+  --color-accent: #39FF14;
+  --color-accent-hover: #4DFF2E;
+  --color-accent-subtle: rgba(57, 255, 20, 0.06);
   --color-skeleton: #1A1A1A;
   --color-skeleton-shimmer: #2A2A2A;
   --color-overlay: rgba(0, 0, 0, 0.7);
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 -4px 24px rgba(0,0,0,0.35);
 }
 
 /* === Reduced motion === */

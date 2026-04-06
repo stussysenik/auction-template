@@ -210,7 +210,7 @@ test.describe('Gallery Polish', () => {
         .locator('[data-testid="status-badge"]');
 
       await expect(liveBadge).toBeVisible();
-      // Lightning theme: badge renders "LIVE" with Abloh-style quotation marks
+      // Glyph theme: badge renders "LIVE" with Abloh-style quotation marks
       await expect(liveBadge).toContainText('"LIVE"');
 
       // The pulsing dot (.liveDot) is a sibling <span> inside the badge

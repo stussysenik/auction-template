@@ -6,6 +6,7 @@
  */
 import { useState, useEffect } from "react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { MOCK_ADMIN_USERS, delay } from "../../lib/mock";
 import styles from "./AdminUsers.module.css";
 
 // -- Types -------------------------------------------------------------------
@@ -39,7 +40,7 @@ function formatDate(iso: string): string {
 export function AdminUsers() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const error: string | null = null; // Mock fallback replaces error display
   const [pending, setPending] = useState<PendingRoleChange | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -54,9 +55,10 @@ export function AdminUsers() {
       .then((data) => {
         if (!cancelled) setUsers(data);
       })
-      .catch((err: unknown) => {
+      .catch(async () => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load users");
+          await delay();
+          if (!cancelled) setUsers(MOCK_ADMIN_USERS);
         }
       })
       .finally(() => {

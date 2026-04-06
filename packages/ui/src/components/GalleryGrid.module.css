@@ -1,4 +1,4 @@
-/* Lightning Grid — 1px gap, edge-to-edge mobile */
+/* Glyph Grid — 1px gap, edge-to-edge mobile */
 .grid {
   display: grid;
   grid-template-columns: 1fr;

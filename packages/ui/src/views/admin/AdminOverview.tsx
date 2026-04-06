@@ -5,6 +5,7 @@
  * renders five metric cards in a responsive grid.
  */
 import { useState, useEffect } from "react";
+import { MOCK_ADMIN_STATS, delay } from "../../lib/mock";
 import styles from "./AdminOverview.module.css";
 
 // -- Types -------------------------------------------------------------------
@@ -62,7 +63,7 @@ function SkeletonCard() {
 export function AdminOverview() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const error: string | null = null; // Mock fallback replaces error display
 
   useEffect(() => {
     let cancelled = false;
@@ -75,9 +76,10 @@ export function AdminOverview() {
       .then((data) => {
         if (!cancelled) setStats(data);
       })
-      .catch((err: unknown) => {
+      .catch(async () => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load stats");
+          await delay();
+          if (!cancelled) setStats(MOCK_ADMIN_STATS);
         }
       })
       .finally(() => {

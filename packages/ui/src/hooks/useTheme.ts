@@ -183,6 +183,7 @@ export function useTheme(initialTheme: string | Theme = 'default') {
 
   const [activeTheme, setActiveTheme] = useState<Theme>(initial.theme);
   const [activeOptions, setActiveOptions] = useState<ThemeOptions>(initial.options);
+  const [overrides, setOverrides] = useState<Record<string, string> | null>(null);
 
   /**
    * applyTheme — switch the active theme, with optional typography overrides.
@@ -206,8 +207,21 @@ export function useTheme(initialTheme: string | Theme = 'default') {
     setActiveOptions(options ?? {});
   }, []);
 
-  // Merge base tokens with any active typography overrides.
-  const themeTokens = buildTokens(activeTheme, activeOptions);
+  /**
+   * applyOverrides — merge partial token overrides on top of the current base theme.
+   * Pass `null` to clear all overrides and revert to the base theme tokens.
+   *
+   * @param tokenOverrides - A map of CSS custom property names to values, or null
+   *   to clear. Keys must start with `--`.
+   */
+  const applyOverrides = useCallback((tokenOverrides: Record<string, string> | null) => {
+    setOverrides(tokenOverrides);
+  }, []);
+
+  // Merge base tokens with any active typography overrides, then layer
+  // runtime overrides on top.
+  const baseTokens = buildTokens(activeTheme, activeOptions);
+  const themeTokens = overrides ? { ...baseTokens, ...overrides } : baseTokens;
 
   return {
     /** The display name of the currently active theme, e.g. "Warm Gallery". */
@@ -216,9 +230,16 @@ export function useTheme(initialTheme: string | Theme = 'default') {
     themeTokens,
     /** Switch to a different theme by name or inline Theme object. */
     applyTheme,
+    /**
+     * Merge partial token overrides on top of the current base theme.
+     * Pass `null` to clear overrides and revert to base theme tokens.
+     */
+    applyOverrides,
     /** Names of all built-in themes. */
     availableThemes: Object.values(BUILT_IN_THEMES).map((t) => t.name),
     /** Currently active typography options. */
     activeOptions,
+    /** Currently active token overrides (null when none). */
+    activeOverrides: overrides,
   };
 }

@@ -1,0 +1,5 @@
+.page { padding: var(--space-lg); max-width: var(--container-max); margin: 0 auto; }
+.header { margin-bottom: var(--space-xl); }
+.title { font-size: var(--text-xl); font-weight: var(--font-weight-black); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--grid-card-min-width), 1fr)); gap: var(--space-lg); }
+.empty { text-align: center; padding: var(--space-4xl) var(--space-lg); color: var(--color-text-secondary); }

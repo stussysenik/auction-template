@@ -1,13 +1,17 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ConfigProvider, useConfig } from './lib/config';
 import { Gallery } from './views/Gallery';
 import { ArtworkDetail } from './views/ArtworkDetail';
-import { AuctionRoomView } from './views/AuctionRoomView';
+import { AuctionPage } from './views/AuctionPage';
 import { ArtistPage } from './views/ArtistPage';
+import { LoginPage } from './views/LoginPage';
+import { ArtistsIndex } from './views/ArtistsIndex';
 import { DashboardOverview } from './views/DashboardOverview';
 import { ArtworkManagement } from './views/ArtworkManagement';
 import { ArtworkCreateForm } from './views/ArtworkCreateForm';
 import { ArtworkEditForm } from './views/ArtworkEditForm';
 import { ProfileEditor } from './views/ProfileEditor';
+import { PaymentHistory } from './views/PaymentHistory';
 import { AdminOverview } from './views/admin/AdminOverview';
 import { AdminArtists } from './views/admin/AdminArtists';
 import { AdminArtworks } from './views/admin/AdminArtworks';
@@ -21,7 +25,14 @@ import { RequireAuth } from './components/RequireAuth';
 import { RequireAdmin } from './components/RequireAdmin';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
-function App() {
+/**
+ * Inner app shell — rendered inside ConfigProvider so useConfig() is available.
+ * Feature flags from site.json control which routes are registered.
+ */
+function AppShell() {
+  const { config } = useConfig();
+  const { payments_enabled } = config.features;
+
   return (
     <BrowserRouter>
       <Navigation />
@@ -30,8 +41,10 @@ function App() {
           <Routes>
             <Route path="/" element={<Gallery />} />
             <Route path="/artworks/:id" element={<ArtworkDetail />} />
-            <Route path="/auctions/:id" element={<AuctionRoomView />} />
+            <Route path="/auctions/:id" element={<AuctionPage />} />
+            <Route path="/artists" element={<ArtistsIndex />} />
             <Route path="/artists/:slug" element={<ArtistPage />} />
+            <Route path="/login" element={<LoginPage />} />
 
             {/* Dashboard — requires an authenticated artist */}
             <Route
@@ -45,6 +58,9 @@ function App() {
               <Route path="/dashboard/artworks" element={<ArtworkManagement />} />
               <Route path="/dashboard/artworks/new" element={<ArtworkCreateForm />} />
               <Route path="/dashboard/artworks/:id/edit" element={<ArtworkEditForm />} />
+              {payments_enabled && (
+                <Route path="/dashboard/payments" element={<PaymentHistory />} />
+              )}
               <Route path="/dashboard/profile" element={<ProfileEditor />} />
             </Route>
 
@@ -67,6 +83,14 @@ function App() {
         </ErrorBoundary>
       </main>
     </BrowserRouter>
+  );
+}
+
+function App() {
+  return (
+    <ConfigProvider>
+      <AppShell />
+    </ConfigProvider>
   );
 }
 

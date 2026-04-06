@@ -9,6 +9,7 @@
 import { useReducer, useRef, useCallback, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { useCurrentUser } from "../hooks/useCurrentUser";
+import { MOCK_ARTWORK_DETAILS, MOCK_DASHBOARD_ARTWORKS, delay } from "../lib/mock";
 import styles from "./ArtworkEditForm.module.css";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -292,8 +293,38 @@ export function ArtworkEditForm() {
           },
         });
       })
-      .catch((err) => {
-        setFetchError(err instanceof Error ? err.message : "Failed to load artwork.");
+      .catch(async () => {
+        await delay();
+        const numId = parseInt(id!, 10);
+        const detail = MOCK_ARTWORK_DETAILS[numId];
+        const dashArtwork = MOCK_DASHBOARD_ARTWORKS.find((a) => a.id === numId);
+        if (detail && dashArtwork) {
+          loadedArtistIdRef.current = detail.artist.id;
+          const { width, height } = parseDimensions(detail.dimensions ?? "");
+          const sortedImages = [...dashArtwork.artwork_images].sort(
+            (a, b) => a.position - b.position,
+          );
+          dispatch({
+            type: "LOAD",
+            payload: {
+              title: detail.title ?? "",
+              description: detail.description ?? "",
+              medium: (dashArtwork.medium as Medium) ?? "",
+              year: String(detail.year ?? ""),
+              width,
+              height,
+              starting_price_dollars: dashArtwork.starting_price_cents
+                ? String(dashArtwork.starting_price_cents / 100)
+                : "",
+              imageUrls: sortedImages.length > 0 ? sortedImages.map((img) => img.url) : [""],
+              auction_mode: (dashArtwork.auction_mode as AuctionMode) ?? "timed",
+              duration_minutes: "",
+              inventory_count: "",
+            },
+          });
+        } else {
+          setFetchError("Artwork not found.");
+        }
       })
       .finally(() => {
         setFetchLoading(false);

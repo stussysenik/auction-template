@@ -1,14 +1,19 @@
-/* Lightning ArtworkCard — flat, monochrome, industrial */
+/* Glyph ArtworkCard — refined, rounded, subtle shadows */
 .card {
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
   background: var(--color-bg);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .card:hover {
   border-color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
 }
 
 .card:focus-visible {
@@ -64,6 +69,7 @@
   background: var(--color-bg);
   padding: 2px var(--space-sm);
   border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
 }
 
 .liveDot {
@@ -94,6 +100,7 @@
   color: var(--color-text);
   border: var(--border-width) solid var(--color-border-strong);
   background: var(--color-bg);
+  border-radius: var(--radius-sm);
 }
 
 /* === Sold overlay === */

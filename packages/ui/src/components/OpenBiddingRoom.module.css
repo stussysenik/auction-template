@@ -40,6 +40,7 @@
   text-align: center;
   padding: var(--space-xl) var(--space-md);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 /* TSX uses styles.priceLabel */
@@ -76,6 +77,7 @@
 .artistControls {
   padding: var(--space-md);
   border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -121,6 +123,7 @@
   text-align: center;
   padding: var(--space-2xl) var(--space-md);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 /* TSX uses styles.historyList */

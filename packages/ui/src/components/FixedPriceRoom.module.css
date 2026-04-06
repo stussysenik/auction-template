@@ -38,6 +38,7 @@
   text-align: center;
   padding: var(--space-xl) var(--space-md);
   border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .price {

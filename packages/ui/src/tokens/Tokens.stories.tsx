@@ -1,10 +1,10 @@
 /**
- * Tokens.stories.tsx — Visual documentation for every Lightning design token.
+ * Tokens.stories.tsx — Visual documentation for every Glyph design token.
  *
- * Lightning palette: white background (#FFFFFF), monochrome grays, reflex
- * green (#00FF47) accent. All radii are 0px (Abloh industrial flat). All
- * shadows are "none" (elevation through border lines, not depth). Typography
- * uses -apple-system stack for body and SF Mono for code.
+ * Glyph palette: white background (#FFFFFF), monochrome grays, electric
+ * neon green (#39FF14) accent. Radii use a 6/10/14/20/999 scale. Shadows
+ * use soft depth (Glyph system). Typography uses -apple-system stack for
+ * body and SF Mono for code.
  *
  * Renders color swatches, the typographic scale, the spacing scale,
  * elevation samples, border radii, and animation easings so designers
@@ -42,24 +42,24 @@ const label: React.CSSProperties = {
   fontFamily: 'var(--font-family-mono)',
 };
 
-/* ---------- Color tokens — Lightning palette ----------
- * Light: #FFFFFF bg, #F7F7F7 surface, monochrome grays, #00FF47 accent
+/* ---------- Color tokens — Glyph palette ----------
+ * Light: #FFFFFF bg, #F7F7F7 surface, monochrome grays, #39FF14 accent
  * Dark variant: #0A0A0A bg, #141414 surface, same green accent
  */
 const colors = [
   { token: '--color-bg', name: 'Background', hint: '#FFFFFF / #0A0A0A' },
   { token: '--color-surface', name: 'Surface', hint: '#F7F7F7 / #141414' },
-  { token: '--color-surface-elevated', name: 'Surface Elevated', hint: '#FFFFFF / #1A1A1A' },
+  { token: '--color-surface-elevated', name: 'Surface Elevated', hint: '#EBEBEB / #1A1A1A' },
   { token: '--color-text', name: 'Text', hint: '#1A1A1A / #F0F0F0' },
-  { token: '--color-text-secondary', name: 'Text Secondary', hint: '#8C8C8C' },
+  { token: '--color-text-secondary', name: 'Text Secondary', hint: '#6B6B6B' },
   { token: '--color-text-tertiary', name: 'Text Tertiary', hint: '#B3B3B3 / #555555' },
-  { token: '--color-border', name: 'Border', hint: '#E8E8E8 / #2A2A2A' },
+  { token: '--color-border', name: 'Border', hint: '#E0E0E0 / #2A2A2A' },
   { token: '--color-border-strong', name: 'Border Strong', hint: '#D0D0D0 / #404040' },
-  { token: '--color-accent', name: 'Accent — Reflex Green', hint: '#00FF47' },
-  { token: '--color-accent-hover', name: 'Accent Hover', hint: '#00E03F / #33FF6E' },
-  { token: '--color-bid-highlight', name: 'Bid Highlight', hint: '#00FF47' },
+  { token: '--color-accent', name: 'Accent — Electric Neon Green', hint: '#39FF14' },
+  { token: '--color-accent-hover', name: 'Accent Hover', hint: '#33E612 / #4DFF2E' },
+  { token: '--color-bid-highlight', name: 'Bid Highlight', hint: '#39FF14' },
   { token: '--color-error', name: 'Error', hint: '#DC2626' },
-  { token: '--color-success', name: 'Success', hint: '#00FF47' },
+  { token: '--color-success', name: 'Success', hint: '#39FF14' },
   { token: '--color-skeleton', name: 'Skeleton', hint: '#F0F0F0 / #1A1A1A' },
   { token: '--color-skeleton-shimmer', name: 'Skeleton Shimmer', hint: '#E8E8E8 / #2A2A2A' },
 ];
@@ -71,7 +71,7 @@ function ColorSwatch({ token, name, hint }: { token: string; name: string; hint:
         style={{
           width: 80,
           height: 80,
-          borderRadius: 0,
+          borderRadius: 'var(--radius-sm)',
           backgroundColor: `var(${token})`,
           border: '1px solid var(--color-border)',
           margin: '0 auto',
@@ -86,7 +86,7 @@ function ColorSwatch({ token, name, hint }: { token: string; name: string; hint:
   );
 }
 
-/* ---------- Typography scale — Lightning system ----------
+/* ---------- Typography scale — Glyph system ----------
  * Base: -apple-system stack. Scale uses fixed rem values (not major-third ratio).
  * New tokens: --text-hero (80px), --letter-spacing-label, --font-weight-black
  */
@@ -106,7 +106,7 @@ const typeScale = [
 const spaces = [
   { token: '--space-xs', label: 'xs (4px)', px: 4 },
   { token: '--space-sm', label: 'sm (8px)', px: 8 },
-  { token: '--space-md', label: 'md (16px)', px: 16 },
+  { token: '--space-md', label: 'md (12px)', px: 12 },
   { token: '--space-lg', label: 'lg (24px)', px: 24 },
   { token: '--space-xl', label: 'xl (32px)', px: 32 },
   { token: '--space-2xl', label: '2xl (48px)', px: 48 },
@@ -114,23 +114,26 @@ const spaces = [
   { token: '--space-4xl', label: '4xl (96px)', px: 96 },
 ];
 
-/* ---------- Elevation — ALL "none" in Lightning ----------
- * Lightning uses border lines for visual separation, not box-shadows.
- * This is the Abloh/Off-White industrial aesthetic: flat surfaces only.
+/* ---------- Elevation — soft depth, Glyph system ----------
+ * Glyph uses subtle box-shadows for visual depth and layering.
+ * Small for cards, medium for modals, large for sticky headers.
  */
 const shadows = [
-  { token: '--shadow-sm', label: 'Small', value: 'none' },
-  { token: '--shadow-md', label: 'Medium', value: 'none' },
-  { token: '--shadow-lg', label: 'Large', value: 'none' },
+  { token: '--shadow-sm', label: 'Small', value: '0 2px 8px rgba(0,0,0,0.06)' },
+  { token: '--shadow-md', label: 'Medium', value: '0 4px 16px rgba(0,0,0,0.1)' },
+  { token: '--shadow-lg', label: 'Large', value: '0 -4px 24px rgba(0,0,0,0.12)' },
 ];
 
-/* ---------- Border Radius — ALL 0px in Lightning ----------
- * Zero radius is intentional: hard corners, industrial, no softness.
+/* ---------- Border Radius — Glyph radius scale ----------
+ * Progressive rounding: sm for inputs, md for cards, lg for panels, xl for
+ * hero sections, pill for tags and badges.
  */
 const radii = [
-  { token: '--radius-sm', label: 'sm — 0px' },
-  { token: '--radius-md', label: 'md — 0px' },
-  { token: '--radius-lg', label: 'lg — 0px' },
+  { token: '--radius-sm', label: 'sm — 6px' },
+  { token: '--radius-md', label: 'md — 10px' },
+  { token: '--radius-lg', label: 'lg — 14px' },
+  { token: '--radius-xl', label: 'xl — 20px' },
+  { token: '--radius-pill', label: 'pill — 999px' },
 ];
 
 /* ---------- Animation easings ---------- */
@@ -156,9 +159,9 @@ function TokensPage() {
     <div style={{ padding: 'var(--space-xl)', backgroundColor: 'var(--color-bg)', minHeight: '100vh' }}>
       {/* Colors */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Color — Lightning Palette</h2>
+        <h2 style={heading}>Color — Glyph Palette</h2>
         <p style={{ ...label, marginBottom: '1.5rem', fontSize: 'var(--text-sm)' }}>
-          Light: #FFFFFF background, monochrome grays, #00FF47 reflex green accent.
+          Light: #FFFFFF background, monochrome grays, #39FF14 electric neon green accent.
           Dark variant inverts the surface stack while keeping the same green.
         </p>
         <div style={grid}>
@@ -255,7 +258,7 @@ function TokensPage() {
                   width: `var(${s.token})`,
                   height: 24,
                   backgroundColor: 'var(--color-accent)',
-                  borderRadius: 0,
+                  borderRadius: 'var(--radius-sm)',
                   flexShrink: 0,
                 }}
               />
@@ -269,10 +272,10 @@ function TokensPage() {
 
       {/* Elevation */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Elevation — Flat (no shadows)</h2>
+        <h2 style={heading}>Elevation — Soft Depth (Glyph)</h2>
         <p style={{ ...label, marginBottom: '1rem', fontSize: 'var(--text-sm)' }}>
-          All shadow tokens resolve to <strong>none</strong>. Lightning uses 1px borders for
-          visual separation — depth through line, not shadow.
+          Shadow tokens provide subtle depth layering. Small for cards, medium for
+          modals, large for sticky headers and overlays.
         </p>
         <div style={grid}>
           {shadows.map((s) => (
@@ -286,7 +289,7 @@ function TokensPage() {
                 justifyContent: 'center',
                 backgroundColor: 'var(--color-surface)',
                 boxShadow: `var(${s.token})`,
-                borderRadius: 0,
+                borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--color-border)',
               }}
             >
@@ -304,10 +307,10 @@ function TokensPage() {
 
       {/* Border Radius */}
       <section style={sectionStyle}>
-        <h2 style={heading}>Border Radius — 0px (Industrial Flat)</h2>
+        <h2 style={heading}>Border Radius — Glyph Scale</h2>
         <p style={{ ...label, marginBottom: '1rem', fontSize: 'var(--text-sm)' }}>
-          All radius tokens are 0px. Hard corners reinforce the Abloh/Off-White
-          industrial aesthetic. No softness, no rounding.
+          Progressive radius scale: 6px (sm) for inputs, 10px (md) for cards,
+          14px (lg) for panels, 20px (xl) for hero sections, 999px (pill) for tags.
         </p>
         <div style={grid}>
           {radii.map((r) => (
@@ -340,7 +343,7 @@ function TokensPage() {
               style={{
                 padding: '0.5rem 1rem',
                 border: '1px solid var(--color-border)',
-                borderRadius: 0,
+                borderRadius: 'var(--radius-sm)',
                 fontFamily: 'var(--font-family-mono)',
                 fontSize: 'var(--text-sm)',
               }}
@@ -360,7 +363,7 @@ function TokensPage() {
               style={{
                 padding: '0.75rem 1rem',
                 border: '1px solid var(--color-border)',
-                borderRadius: 0,
+                borderRadius: 'var(--radius-sm)',
                 textAlign: 'center',
               }}
             >
@@ -388,15 +391,15 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-/** Lightning light mode — #FFFFFF bg, #00FF47 reflex green, 0px radii, no shadows */
-export const LightningLight: Story = {
-  name: 'Lightning (Light)',
+/** Glyph light mode — #FFFFFF bg, #39FF14 electric neon green, Glyph radii, soft shadows */
+export const GlyphLight: Story = {
+  name: 'Glyph (Light)',
   render: () => <TokensPage />,
 };
 
-/** Lightning dark mode — #0A0A0A bg, same #00FF47 green, same flat geometry */
-export const LightningDark: Story = {
-  name: 'Lightning Dark',
+/** Glyph dark mode — #0A0A0A bg, same #39FF14 green, same Glyph geometry */
+export const GlyphDark: Story = {
+  name: 'Glyph Dark',
   render: () => <TokensPage />,
   decorators: [
     (Story) => (
@@ -407,7 +410,7 @@ export const LightningDark: Story = {
   ],
 };
 
-/** Side-by-side comparison of both Lightning variants */
+/** Side-by-side comparison of both Glyph variants */
 export const SideBySide: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>

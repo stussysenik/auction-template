@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { useConfig } from '../lib/config';
 import styles from './DashboardLayout.module.css';
 
 /**
@@ -13,8 +14,12 @@ import styles from './DashboardLayout.module.css';
  * Active link state is handled by react-router-dom's NavLink, which adds
  * the `active` class automatically. We map that to `navLinkActive` via the
  * className callback to stay within CSS Modules.
+ *
+ * Feature flags: the Payments nav link is hidden when payments_enabled is false.
  */
 export function DashboardLayout() {
+  const { config } = useConfig();
+
   function navLinkClass({ isActive }: { isActive: boolean }) {
     return `${styles.navLink}${isActive ? ` ${styles.navLinkActive}` : ''}`;
   }
@@ -34,6 +39,13 @@ export function DashboardLayout() {
               Artworks
             </NavLink>
           </li>
+          {config.features.payments_enabled && (
+            <li>
+              <NavLink to="/dashboard/payments" className={navLinkClass}>
+                Payments
+              </NavLink>
+            </li>
+          )}
           <li>
             <NavLink to="/dashboard/profile" className={navLinkClass}>
               Profile
