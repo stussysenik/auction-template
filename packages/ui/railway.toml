@@ -1,6 +1,7 @@
 [build]
 builder = "dockerfile"
-dockerfilePath = "Dockerfile"
+dockerfilePath = "packages/ui/Dockerfile"
+watchPatterns = ["packages/ui/**"]
 
 [deploy]
 healthcheckPath = "/"

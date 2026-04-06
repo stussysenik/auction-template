@@ -3,10 +3,10 @@ FROM node:22-slim AS builder
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+COPY packages/ui/package.json packages/ui/package-lock.json ./
 RUN npm install
 
-COPY . .
+COPY packages/ui/ .
 RUN npm run build
 
 # === Runtime Stage ===
